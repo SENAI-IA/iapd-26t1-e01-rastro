@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import "./App.css";
-import type { Acao, Relatorio } from "./relatorio/tiposDoRelatorio.ts";
+import type { Acao, Relatorio, ResultadoDoPentest } from "./relatorio/tiposDoRelatorio.ts";
 import type { OrigemDoDado, Aba } from "./telas/tiposDaTela.ts";
 import AvisoDeLimitacoes from "./moldura/AvisoDeLimitacoes.tsx";
 import BarraDeFoco from "./moldura/BarraDeFoco.tsx";
@@ -20,6 +20,14 @@ import { usarTema } from "./hooks/usarTema.ts";
 
 interface Props {
   relatorio: Relatorio | null;
+  pentestAvulso: ResultadoDoPentest | null;
+}
+
+function abaInicial(relatorio: Relatorio | null, pentestAvulso: ResultadoDoPentest | null): Aba {
+  if (relatorio) {
+    return "painel";
+  }
+  return pentestAvulso ? "pentest" : "como-usar";
 }
 
 function passosQueExistemNaTela(): PassoDoTour[] {
@@ -36,11 +44,12 @@ function abrirBiblioteca(id: string, cabecalhoFixo: HTMLElement | null) {
   itemDaBiblioteca.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
 }
 
-export default function App({ relatorio }: Props) {
+export default function App({ relatorio, pentestAvulso }: Props) {
   const cabecalhoFixo = useRef<HTMLDivElement>(null);
   const { tema, trocarTema } = usarTema();
   const { zonaEmFoco, entrarNoFoco, sairDoFoco, sairDoFocoSemVoltarAZona } = usarModoFoco(cabecalhoFixo);
-  const [abaAtual, setAbaAtual] = useState<Aba>(relatorio ? "painel" : "como-usar");
+  const [abaAtual, setAbaAtual] = useState<Aba>(abaInicial(relatorio, pentestAvulso));
+  const pentest = relatorio?.pentest ?? pentestAvulso;
   const [origemAberta, setOrigemAberta] = useState<OrigemDoDado | null>(null);
   const [tarefaAberta, setTarefaAberta] = useState<Acao | null>(null);
   const [passosDoTour, setPassosDoTour] = useState<PassoDoTour[] | null>(null);
@@ -73,11 +82,11 @@ export default function App({ relatorio }: Props) {
         />
       );
     }
+    if (abaAtual === "pentest" && pentest) {
+      return <PainelDaSegurancaAtiva pentest={pentest} />;
+    }
     if (relatorio === null) {
       return <p>Este arquivo não traz os dados de uma análise. Gere o relatório com o Rastro: veja em "Como usar".</p>;
-    }
-    if (abaAtual === "pentest" && relatorio.pentest) {
-      return <PainelDaSegurancaAtiva pentest={relatorio.pentest} />;
     }
     return (
       <TelaDoPainel
@@ -101,6 +110,7 @@ export default function App({ relatorio }: Props) {
           aoTrocarAba={trocarAba}
           aoAbrirTour={relatorio ? abrirTour : null}
           relatorio={relatorio}
+          pentestAvulso={pentestAvulso}
         />
         {relatorio && zonaEmFoco && (
           <BarraDeFoco zonaEmFoco={zonaEmFoco} aoTrocarZona={entrarNoFoco} aoSair={sairDoFoco} />

@@ -130,13 +130,15 @@ rastro pentest site.har --autorizo
 
 Nenhum ataque é feito: só leitura (`GET`, `HEAD` e `OPTIONS`), sem login, sem formulários e sem seguir redirecionamentos. Ficam fora: login e sessão, permissões entre usuários, injeção de código e regras de negócio. Sem `--autorizo`, nada é enviado ao site.
 
-O resultado fica em `~/Rastro/pentest/<site>/<data e hora>/pentest.json`. Para levá-lo ao relatório:
+Ao terminar, a página do resultado abre sozinha no navegador, na aba **Segurança ativa**. Ela fica em `~/Rastro/pentest/<site>/<data e hora>/`, com o `pentest.html` e o `pentest.json`. Para não abrir o navegador, acrescente `--nao-abrir`.
+
+Para levar o resultado ao relatório da análise, use o comando que o terminal mostra no fim:
 
 ```bash
-rastro analisar site.har --pentest <caminho>/pentest.json
+rastro analisar <caminho>/site.har --pentest <caminho>/pentest.json
 ```
 
-Ele aparece na aba **Segurança ativa**, separado da nota e do plano de ação. Por que é um comando à parte: [decisão 13](docs/decisoes/13-pentest-por-comando-separado.md).
+No relatório, ele aparece na aba **Segurança ativa**, separado da nota e do plano de ação. Por que é um comando à parte: [decisão 13](docs/decisoes/13-pentest-por-comando-separado.md).
 
 ## Problemas comuns
 

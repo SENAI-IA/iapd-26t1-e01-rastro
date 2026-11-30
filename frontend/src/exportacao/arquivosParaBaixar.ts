@@ -1,4 +1,4 @@
-import type { Relatorio } from "../relatorio/tiposDoRelatorio.ts";
+import type { Relatorio, ResultadoDoPentest } from "../relatorio/tiposDoRelatorio.ts";
 import { lerPaginaOriginal, lerPaginaSemOsDados } from "./paginaOriginal.ts";
 import { montarPlanilhaDeFalhas } from "./planilhaDeFalhas.ts";
 
@@ -11,9 +11,13 @@ export interface ArquivoParaBaixar {
 const FORA_DO_NOME_DE_ARQUIVO = /[^a-z0-9.-]+/gi;
 const TEMPO_PARA_O_NAVEGADOR_LER_O_ARQUIVO_MS = 1000;
 
+function nomeSeguro(texto: string): string {
+  return texto.replace(FORA_DO_NOME_DE_ARQUIVO, "-");
+}
+
 function comecoDoNome(relatorio: Relatorio): string {
   const { site, har } = relatorio.analise;
-  const nomeDoSite = (site ?? har.replace(/\.har$/i, "")).replace(FORA_DO_NOME_DE_ARQUIVO, "-");
+  const nomeDoSite = nomeSeguro(site ?? har.replace(/\.har$/i, ""));
   const dia = relatorio.analise.data.slice(0, 10);
   return `rastro-${nomeDoSite}-${dia}`;
 }
@@ -24,6 +28,11 @@ export function planilhaDeFalhas(relatorio: Relatorio): ArquivoParaBaixar {
 
 export function relatorioCompleto(relatorio: Relatorio): ArquivoParaBaixar {
   return { nome: `${comecoDoNome(relatorio)}.html`, conteudo: lerPaginaOriginal(), tipo: "text/html" };
+}
+
+export function paginaDoPentest(pentest: ResultadoDoPentest): ArquivoParaBaixar {
+  const dia = pentest.executado_em.slice(0, 10);
+  return { nome: `rastro-pentest-${nomeSeguro(pentest.site)}-${dia}.html`, conteudo: lerPaginaOriginal(), tipo: "text/html" };
 }
 
 export function guiaComoUsar(): ArquivoParaBaixar {

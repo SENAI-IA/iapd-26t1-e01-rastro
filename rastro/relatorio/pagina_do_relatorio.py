@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 NOME_DO_HTML = "relatorio.html"
+NOME_DA_PAGINA_DO_PENTEST = "pentest.html"
 TAG_DOS_DADOS_VAZIA = '<script id="dados" type="application/json"></script>'
 
 
@@ -32,3 +33,7 @@ def montar_html(modelo: str, relatorio: dict[str, Any]) -> str:
 
 def json_seguro_no_html(relatorio: dict[str, Any]) -> str:
     return json.dumps(relatorio, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def montar_pagina_do_pentest(modelo: str, pentest: dict[str, Any]) -> str:
+    return montar_html(modelo, {"pentest": pentest})

@@ -915,3 +915,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: `test_r25_9_*`; a cobrinha no terminal, verificação manual.
   - Requisito: R25.9, R13.10
   - Revisão: sem revisor
+
+- [x] **T103 Abrir o resultado do pentest numa página própria**
+  - Entrega: o `pentest` grava o `pentest.html` ao lado do `pentest.json` e o abre no navegador, como o `analisar`; a página é o `modelo.html` do relatório com só o pentest nos dados, aberta direto na aba "Segurança ativa", sem a aba Painel, e com "Segurança ativa (HTML)" no "Baixar"; `--nao-abrir` grava sem abrir.
+  - Aceite: o `pentest --autorizo` abre a página sozinho; o relatório com `analisar --pentest` continua igual; a página funciona sem internet, nos dois temas e em 400px sem rolagem lateral. *(verificação manual na tela)*
+  - Arquivos: `rastro/comandos/comando_pentest.py`, `rastro/comandos/argumentos.py`, `rastro/cli.py`, `rastro/relatorio/pagina_do_relatorio.py`, `rastro/relatorio/modelo.html`, `frontend/src/relatorio/lerDadosDaPagina.ts` (era `lerRelatorioSemValidar.ts`), `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/moldura/BarraSuperior.tsx`, `frontend/src/moldura/AcoesDaBarra.tsx`, `frontend/src/moldura/MenuDeBaixar.tsx`, `frontend/src/exportacao/arquivosParaBaixar.ts`, `tests/comandos/test_comando_pentest.py`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`, `.kiro/steering/tech.md`, `.kiro/steering/frontend-react.md`, `docs/decisoes/13-pentest-por-comando-separado.md`, `README.md`
+  - Teste: `test_r25_16_*`; a página, verificação manual.
+  - Requisito: R25.16
+  - Revisão: sem revisor

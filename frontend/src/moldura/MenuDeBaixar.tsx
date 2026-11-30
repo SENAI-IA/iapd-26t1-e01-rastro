@@ -1,14 +1,22 @@
 import { useId, useRef } from "react";
 import Icone from "../basicos/Icone.tsx";
-import { baixarArquivo, guiaComoUsar, planilhaDeFalhas, relatorioCompleto, type ArquivoParaBaixar } from "../exportacao/arquivosParaBaixar.ts";
+import {
+  baixarArquivo,
+  guiaComoUsar,
+  paginaDoPentest,
+  planilhaDeFalhas,
+  relatorioCompleto,
+  type ArquivoParaBaixar,
+} from "../exportacao/arquivosParaBaixar.ts";
 import { comPlural } from "../formatacao/formato.ts";
 import { usarMenuAberto } from "../hooks/usarMenuAberto.ts";
-import type { Relatorio } from "../relatorio/tiposDoRelatorio.ts";
+import type { Relatorio, ResultadoDoPentest } from "../relatorio/tiposDoRelatorio.ts";
 import OpcaoDeBaixar from "./OpcaoDeBaixar.tsx";
 import "./MenuDeBaixar.css";
 
 interface Props {
   relatorio: Relatorio | null;
+  pentestAvulso: ResultadoDoPentest | null;
 }
 
 function descricaoDaPlanilha(falhas: number): string {
@@ -18,7 +26,7 @@ function descricaoDaPlanilha(falhas: number): string {
   return `${comPlural(falhas, "falha conhecida", "falhas conhecidas")}, uma por linha, com nota, prioridade e versão corrigida.`;
 }
 
-export default function MenuDeBaixar({ relatorio }: Props) {
+export default function MenuDeBaixar({ relatorio, pentestAvulso }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const menu = usarMenuAberto(caixa);
   const idDaLista = useId();
@@ -55,6 +63,13 @@ export default function MenuDeBaixar({ relatorio }: Props) {
                 aoEscolher={() => baixar(relatorioCompleto(relatorio))}
               />
             </>
+          )}
+          {pentestAvulso && (
+            <OpcaoDeBaixar
+              titulo="Segurança ativa (HTML)"
+              descricao="Esta página num arquivo só: abre sozinha no navegador e pode ir por e-mail ou chat. Não leva cookies nem a query string."
+              aoEscolher={() => baixar(paginaDoPentest(pentestAvulso))}
+            />
           )}
           <OpcaoDeBaixar
             titulo="Guia Como usar (HTML)"

@@ -15,6 +15,7 @@ AJUDA_IA = (
     f"sem os dois, {IA_PADRAO})"
 )
 AJUDA_COMO_USAR = "abre no navegador o guia do HAR ao relatório, sem analisar nada"
+AJUDA_NAO_ABRIR_PENTEST = "não abre a página do pentest no navegador ao terminar"
 AJUDA_NAO_ABRIR = "não abre o relatório no navegador ao terminar"
 AJUDA_INSTALAR = "cria o comando rastro para usar em qualquer pasta"
 AJUDA_DESINSTALAR = "remove o comando rastro"
@@ -91,6 +92,7 @@ def adicionar_comando_pentest(comandos: ListaDeComandos) -> None:
         metavar="PASTA",
         help="pasta dos pentests (padrão: Rastro/pentest na pasta do usuário)",
     )
+    pentest.add_argument("--nao-abrir", action="store_true", help=AJUDA_NAO_ABRIR_PENTEST)
 
 
 def adicionar_comando_como_usar(comandos: ListaDeComandos) -> None:

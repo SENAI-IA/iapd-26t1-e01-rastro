@@ -334,6 +334,7 @@ A análise normal (`analisar`) continua passiva. O pentest ativo só existe no c
 13. O comando `pentest` NÃO DEVE chamar a IA nem consultar GitHub Advisory, OSV, NVD ou registro do npm.
 14. O `pentest.json` NÃO DEVE trazer valores de cookies, tokens, corpos de resposta, cabeçalhos de autenticação ou a query string.
 15. Cada validação DEVE trazer em `referencia` o teste do OWASP Web Security Testing Guide (WSTG) que ela cobre, ou `null` quando só registra que a resposta não veio; SE a referência não corresponder à categoria, ENTÃO o leitor DEVE recusar o arquivo. O terminal, a aba e o Como usar DEVEM declarar o escopo em linguagem simples: cobre a configuração de segurança das respostas; fica fora do escopo login e sessão, permissões entre usuários, injeção de código e regras de negócio.
+16. QUANDO terminar, o `pentest` DEVE gravar também `pentest.html`, ao lado do `pentest.json`, e abri-lo no navegador, como o `analisar` faz com o relatório (R13.6): a página do relatório com só a aba "Segurança ativa" (R25.12) e o "Como usar", sem a aba Painel, porque não há análise; o "Baixar" oferece a página num HTML só. ONDE `--nao-abrir` for usada, o Rastro DEVE gravar a página sem abrir o navegador. *(a página, verificação manual)*
 
 ---
 

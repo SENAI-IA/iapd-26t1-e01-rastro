@@ -1,5 +1,5 @@
 import Icone from "../basicos/Icone.tsx";
-import type { Relatorio } from "../relatorio/tiposDoRelatorio.ts";
+import type { Relatorio, ResultadoDoPentest } from "../relatorio/tiposDoRelatorio.ts";
 import MenuDeBaixar from "./MenuDeBaixar.tsx";
 import type { Tema } from "../telas/tiposDaTela.ts";
 
@@ -8,13 +8,14 @@ interface Props {
   aoTrocarTema: () => void;
   aoAbrirTour: (() => void) | null;
   relatorio: Relatorio | null;
+  pentestAvulso: ResultadoDoPentest | null;
 }
 
-export default function AcoesDaBarra({ tema, aoTrocarTema, aoAbrirTour, relatorio }: Props) {
+export default function AcoesDaBarra({ tema, aoTrocarTema, aoAbrirTour, relatorio, pentestAvulso }: Props) {
   const proximoTema = tema === "claro" ? "escuro" : "claro";
   return (
     <div className="barra-superior__acoes">
-      <MenuDeBaixar relatorio={relatorio} />
+      <MenuDeBaixar relatorio={relatorio} pentestAvulso={pentestAvulso} />
       {aoAbrirTour && (
         <button
           type="button"

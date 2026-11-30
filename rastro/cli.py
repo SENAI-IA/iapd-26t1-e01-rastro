@@ -38,7 +38,9 @@ def rodar_desinstalar(_opcoes: Namespace) -> int:
 
 
 def rodar_pentest(opcoes: Namespace) -> int:
-    return executar_comando_pentest(opcoes.har, opcoes.saida, opcoes.autorizo)
+    return executar_comando_pentest(
+        opcoes.har, opcoes.saida, opcoes.autorizo, abrir_no_navegador=not opcoes.nao_abrir
+    )
 
 
 def rodar_gravar(opcoes: Namespace) -> int:

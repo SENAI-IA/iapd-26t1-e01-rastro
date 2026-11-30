@@ -7,7 +7,7 @@
 ```
 python -m rastro analisar loja.har [--ia kiro|claude|codex] [--sem-ia] [--saida <pasta>] [--nao-abrir] [--pentest <pentest.json>]
 python -m rastro gravar <url> [--robo] [--ia NOME | --sem-ia] [--saida <pasta>] [--nao-abrir]
-python -m rastro pentest loja.har --autorizo [--saida <pasta>]
+python -m rastro pentest loja.har --autorizo [--saida <pasta>] [--nao-abrir]
 python -m rastro como-usar
 ```
 
@@ -494,7 +494,7 @@ O relatório é um único HTML com o JSON embutido ([decisão 05](../../../docs/
 1. O build gera um HTML com JS, CSS, fontes e logo embutidos, versionado como `rastro/relatorio/modelo.html` (R20.2).
 2. `relatorio/pagina_do_relatorio.py`: `montar_html(modelo, relatorio)` (pura; `ler_modelo()` lê o modelo com `importlib.resources`) põe o JSON dentro de `<script id="dados" type="application/json"></script>`, trocando todo `<` por `\u003c`. Ainda é JSON válido e nenhum `</script>` ou `<!--` dos dados chega ao HTML; escapar só `</` deixaria `<!--<script>` mudar o estado do analisador do navegador. Modelo sem a tag, ou com ela repetida, é recusado (`ModeloSemTagDosDados`).
 3. Sem requisição externa (R13.5): as fontes IBM Plex vão embutidas em woff2, só o subconjunto latin e os pesos usados, copiadas do `@fontsource` 5.3.0 com a licença OFL ao lado, sem virar dependência. Se faltar uma letra, cai para a fonte do sistema.
-4. No frontend, `relatorio/lerRelatorioSemValidar.ts` lê a tag `dados`. Tag vazia ou JSON inválido abre o "Como usar", sem análise.
+4. No frontend, `relatorio/lerDadosDaPagina.ts` lê a tag `dados`. Com `analise`, é o relatório; só com `pentest`, é a página do pentest (seção 19), aberta na aba "Segurança ativa". Tag vazia ou JSON inválido abre o "Como usar", sem análise.
 
 ### Gravação
 
@@ -665,7 +665,7 @@ O leitor do HAR não muda: o conteúdo vem embutido, o site sai da primeira resp
 O comando `pentest` é separado ([decisão 13](../../../docs/decisoes/13-pentest-por-comando-separado.md)). O `analisar` continua passivo; o `pentest` só acessa o host do HAR depois de `--autorizo`.
 
 ```text
-python -m rastro pentest loja.har --autorizo [--saida PASTA]
+python -m rastro pentest loja.har --autorizo [--saida PASTA] [--nao-abrir]
 python -m rastro analisar loja.har --pentest <caminho>/pentest.json
 ```
 
@@ -676,5 +676,7 @@ O motor fica isolado em `rastro/pentest/` e usa a biblioteca padrão. `pentest/a
 O `pentest.json` leva o SHA-256 do HAR. `analisar --pentest` recusa resultado de outro HAR (`carregar_resultado_do_pentest`, em `pentest/execucao_do_pentest.py`) e nunca faz requisições novas. O JSON do relatório mantém o resultado na chave `pentest`; nota, bibliotecas, achados, checagens e plano permanecem independentes.
 
 Cada validação leva em `referencia` o teste do OWASP WSTG que cobre (`TESTE_DO_WSTG_DE_CADA_CATEGORIA` em `pentest/modelos.py`; `null` para falha de execução), e a leitura (`pentest/conferencia_do_resultado.py`) recusa referência que não bate com a categoria. Por isso o `pentest.json` está na versão 2 (`VERSAO_DO_PENTEST`).
+
+Ao lado do `pentest.json`, o comando grava o `pentest.html` e o abre no navegador (R25.16): o mesmo `modelo.html` do relatório, com `{"pentest": ...}` na tag dos dados (`montar_pagina_do_pentest`, em `relatorio/pagina_do_relatorio.py`). O frontend reconhece a página sem `analise` (`relatorio/lerDadosDaPagina.ts`) e abre direto na aba **Segurança ativa**, sem a aba Painel. Levar o resultado ao relatório da análise continua sendo o `analisar --pentest`.
 
 A aba **Segurança ativa** aparece só quando há um resultado e agrupa as validações por proteção (`segurancaAtiva/agruparValidacoes.ts`): "A corrigir" quando falhou em algum endereço, "Em ordem" e "Não conferido". Os textos de cada proteção e a lista do que fica fora do escopo estão em `frontend/src/conteudo/segurancaAtiva.ts`. Um motor externo futuro, como o OWASP ZAP, deve implementar o mesmo contrato, informar motor, versão, perfil, escopo e limites, e continuar fora da nota.

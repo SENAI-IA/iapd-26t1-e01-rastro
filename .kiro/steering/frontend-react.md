@@ -37,7 +37,7 @@ Tudo em `frontend/src/`. Cada `.tsx` fica com o seu `.css` ao lado.
 - `telas/`: a tela "Painel" (`TelaDoPainel`: cabeçalho da análise e zonas) e os tipos que o `App` passa entre as telas (`tiposDaTela.ts`).
 - `estilos/`: CSS global da página (tokens, base e fontes embutidas).
 - `assets/`: logos e arquivos de fonte usados pelo CSS e pelo favicon.
-- `relatorio/`: leitura do JSON embutido no HTML (`lerRelatorioSemValidar`: confia no JSON que o Python gerou, sem conferir campo a campo) e os tipos que espelham esse JSON.
+- `relatorio/`: leitura do JSON embutido no HTML (`lerDadosDaPaginaSemValidar`: confia no JSON que o Python gerou, sem conferir campo a campo; separa o relatório da página só do pentest) e os tipos que espelham esse JSON.
 - `conteudo/`: textos fixos da tela (glossário, zonas, passos do tour e do guia, a saída simulada dos comandos do guia em `simulacoesDoGuia.ts`, descrições e grupos do pentest).
 - `moldura/`: o que envolve as zonas (barras do topo, aviso de limitações, cabeçalho da análise e a caixa de cada zona).
 - `zonas/rastreado/`, `zonas/agir/`, `zonas/detalhes/`: os componentes de cada zona do painel, um por pasta.
