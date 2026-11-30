@@ -12,6 +12,22 @@
   padding: 24px 16px 48px;
 }
 
+.app > * {
+  animation: tela-entra .35s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes tela-entra {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app > * {
+    animation: none;
+  }
+}
+
 .app--foco {
   max-width: none;
   padding-inline: 24px;

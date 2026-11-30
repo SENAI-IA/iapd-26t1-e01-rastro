@@ -119,7 +119,7 @@ export default function App({ relatorio, pentestAvulso }: Props) {
           <AvisoDeLimitacoes analise={relatorio.analise} recolhido={zonaEmFoco !== null || passosDoTour !== null} />
         )}
       </div>
-      <main className={zonaEmFoco ? "app app--foco" : "app"}>{conteudoDaAba()}</main>
+      <main key={abaAtual} className={zonaEmFoco ? "app app--foco" : "app"}>{conteudoDaAba()}</main>
       {origemAberta && <PainelOrigemDoDado origem={origemAberta} aoFechar={() => setOrigemAberta(null)} />}
       {tarefaAberta && <JanelaDaTarefa acao={tarefaAberta} aoFechar={() => setTarefaAberta(null)} />}
       {passosDoTour && passosDoTour.length > 0 && (

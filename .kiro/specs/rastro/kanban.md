@@ -122,7 +122,8 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T104** Mostrar o pentest nas zonas do painel, com o mapa e o que fazer · ajustes do relatório · sem revisor · commit 9fd4389 · 30/11
 - [ ] **T105** Tocar a conferência no mapa do pentest, como o replay da visita · ajustes do relatório · sem revisor · commit 01274e6 · 30/11
 - [ ] **T106** Oferecer o pentest no gravar e no analisar, com pergunta ou opção · ajustes do relatório · sem revisor · commit 3494497 · 30/11
-- [ ] **T107** Distinguir a Segurança ativa do Painel pela cor · ajustes do relatório · sem revisor · 30/11
+- [ ] **T107** Distinguir a Segurança ativa do Painel pela cor · ajustes do relatório · sem revisor · commit 18b2858 · 30/11
+- [ ] **T108** Dar a cada aba a sua cor, como as seções do riskmap · ajustes do relatório · sem revisor · 30/11
 
 ## A fazer
 

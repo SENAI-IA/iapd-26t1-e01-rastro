@@ -955,3 +955,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a aba, verificação manual.
   - Requisito: R25.12
   - Revisão: sem revisor
+
+- [x] **T108 Dar a cada aba a sua cor, como as seções do riskmap**
+  - Entrega: o grafite da T107 mudou pouco; a Segurança ativa passa ao anil do riskmap (`--cor-ativa`, nos dois temas) e a barra ganha o modelo do riskmap: cada aba com a sua cor num quadradinho atrás do ícone, cheio na aba aberta, e uma linha de 2px na cor da aba aberta sob a barra, que cresce ao trocar de aba; o conteúdo entra deslizando 8px.
+  - Aceite: trocar entre Painel, Segurança ativa e Como usar muda a cor do quadradinho, da linha e, na Segurança ativa, do cabeçalho e das zonas, nos dois temas; com `prefers-reduced-motion`, nada se move; em 420px os quadradinhos somem e a linha fica. *(verificação manual na tela)*
+  - Arquivos: `frontend/src/estilos/tokens.css`, `frontend/src/moldura/BarraSuperior.tsx`, `frontend/src/moldura/BarraSuperior.css`, `frontend/src/moldura/BotaoDaAba.tsx`, `frontend/src/App.tsx`, `frontend/src/App.css`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/steering/frontend-react.md`
+  - Teste: as abas, verificação manual.
+  - Requisito: R25.12
+  - Revisão: sem revisor
