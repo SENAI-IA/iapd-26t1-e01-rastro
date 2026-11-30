@@ -70,6 +70,7 @@ Clique em qualquer dado abre a origem dele num painel lateral (`PainelOrigemDoDa
 ## Identidade visual
 
 - **Cores só por tokens** em `estilos/tokens.css`, com tema claro e escuro. Nenhuma cor literal em componente.
+- **Segurança ativa em grafite:** a aba troca o destaque azul-petróleo do Painel pelo grafite (`--cor-ativa`), redefinindo `--cor-destaque` e `--cor-destaque-suave` só dentro de `.painel-da-seguranca-ativa`; a aba na barra e o ícone do cabeçalho ficam cheios de grafite. Assim a pessoa vê que está noutra coisa (o Rastro falou com o site), sem cor nova nos componentes. Vermelho e verde continuam com o mesmo sentido.
 - Paleta petróleo (`#0F5F7A` claro / `#5BB9D4` escuro); violeta só para IA; vermelho, laranja e verde só para estado.
 - Cantos retos: 3 a 4px.
 - Fontes: IBM Plex Sans (texto), IBM Plex Sans Condensed (títulos e números), IBM Plex Mono (código e dados). O relatório abre offline: as fontes vão embutidas em woff2 (`src/estilos/fontes.css` e `src/assets/fontes/`, subconjunto latin, só os pesos usados, licença OFL ao lado); nada de Google Fonts no build. Peso novo só se a tela usar: um arquivo e um `@font-face` a mais.

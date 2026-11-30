@@ -947,3 +947,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: `test_r25_17_*`, `test_r25_18_*`; a pergunta no terminal, verificação manual.
   - Requisito: R25.17, R25.18
   - Revisão: sem revisor
+
+- [x] **T107 Distinguir a Segurança ativa do Painel pela cor**
+  - Entrega: o token `--cor-ativa` (grafite, com a versão suave e a de contraste, nos dois temas) vira o destaque dentro da aba "Segurança ativa": rótulos das zonas, cabeçalho, controles e focos; a aba na barra e o ícone do cabeçalho ficam cheios de grafite.
+  - Aceite: trocar entre Painel e Segurança ativa mostra a mudança de cor de destaque nos dois temas; vermelho e verde do mapa e das prioridades não mudam; nenhuma cor literal em componente. *(verificação manual na tela)*
+  - Arquivos: `frontend/src/estilos/tokens.css`, `frontend/src/moldura/BarraSuperior.css`, `frontend/src/segurancaAtiva/PainelDaSegurancaAtiva.css`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/steering/frontend-react.md`
+  - Teste: a aba, verificação manual.
+  - Requisito: R25.12
+  - Revisão: sem revisor

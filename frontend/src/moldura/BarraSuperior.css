@@ -80,6 +80,11 @@
   color: var(--cor-destaque);
 }
 
+.barra-superior__aba--seguranca-ativa[aria-current="page"] {
+  background: var(--cor-ativa);
+  color: var(--cor-ativa-contraste);
+}
+
 .barra-superior__acoes {
   display: flex;
   align-items: center;

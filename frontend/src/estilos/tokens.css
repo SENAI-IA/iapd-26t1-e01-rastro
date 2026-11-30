@@ -12,6 +12,9 @@
   --cor-destaque-suave: #D6E8EE;
   --cor-ia: #5B47C7;
   --cor-ia-suave: #E9E5FA;
+  --cor-ativa: #3A4A50;
+  --cor-ativa-suave: #DDE3E5;
+  --cor-ativa-contraste: #FAFBFB;
   --cor-critico: #B42E2A;
   --cor-critico-suave: #F7E2E0;
   --cor-critico-zona: rgba(180, 46, 42, .07);
@@ -47,6 +50,12 @@
     --cor-destaque-suave: #11303A;
     --cor-ia: #AE9CFF;
     --cor-ia-suave: #221D3D;
+  --cor-ativa: #C9D4D7;
+  --cor-ativa-suave: #1E2A2E;
+  --cor-ativa-contraste: #0A1316;
+    --cor-ativa: #C9D4D7;
+    --cor-ativa-suave: #1E2A2E;
+    --cor-ativa-contraste: #0A1316;
     --cor-critico: #FF7A6E;
     --cor-critico-suave: #3A1B19;
     --cor-critico-zona: rgba(255, 122, 110, .07);
