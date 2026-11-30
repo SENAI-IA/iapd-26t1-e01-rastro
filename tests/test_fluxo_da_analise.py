@@ -23,6 +23,7 @@ from tests.dubles import (
     HAR_DA_LOJA,
     HAR_DO_JUICE_SHOP,
     TRECHO_DO_ANGULAR,
+    AndamentoGravado,
     ConectorFalso,
     NvdFalso,
     OsvFalso,
@@ -73,24 +74,6 @@ def test_r14_5_sem_ia_nao_ha_provedor_nem_explicacao() -> None:
     assert analise.provedor_de_ia is None
     assert analise.explicacoes == {}
     assert all(acao.teste_verificacao is None for acao in analise.plano_de_acao)
-
-
-class AndamentoGravado:
-    def __init__(self) -> None:
-        self.etapas = 0
-        self.eventos: list[str] = []
-
-    def comecar_analise(self, etapas: int) -> None:
-        self.etapas = etapas
-
-    def iniciar_etapa(self, nome: str) -> None:
-        self.eventos.append(nome)
-
-    def definir_total_de_itens(self, total: int) -> None:
-        self.eventos.append(f"itens {total}")
-
-    def avancar_item(self) -> None:
-        self.eventos.append("+1")
 
 
 def test_r13_10_sem_ia_a_analise_avisa_as_5_etapas_e_os_itens() -> None:

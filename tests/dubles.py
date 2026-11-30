@@ -170,3 +170,21 @@ def relatorio_da_loja() -> dict[str, Any]:
 def analise_da_loja_com_ia(*respostas: RespostaDoProvedor | FalhaDoProvedor) -> Analise:
     cliente_de_ia = ClienteDeIA(ProvedorFalso(list(respostas), nome="kiro"))
     return analisar(HAR_DA_LOJA, ConectorFalso(), RegistroFalso(), cliente_de_ia)
+
+
+class AndamentoGravado:
+    def __init__(self) -> None:
+        self.etapas = 0
+        self.eventos: list[str] = []
+
+    def comecar_analise(self, etapas: int) -> None:
+        self.etapas = etapas
+
+    def iniciar_etapa(self, nome: str) -> None:
+        self.eventos.append(nome)
+
+    def definir_total_de_itens(self, total: int) -> None:
+        self.eventos.append(f"itens {total}")
+
+    def avancar_item(self) -> None:
+        self.eventos.append("+1")

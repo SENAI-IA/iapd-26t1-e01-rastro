@@ -907,3 +907,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: o guia, verificação manual.
   - Requisito: R23.9, R13.11
   - Revisão: sem revisor
+
+- [x] **T102 Mostrar o andamento do pentest no terminal, como na análise**
+  - Entrega: o `pentest` mostra a linha ao vivo do `analisar`, com a cobrinha, `[1/2]` lendo o HAR e escolhendo os endereços e `[2/2]` conferindo as proteções, com quantos endereços de quantos e o tempo; o comando sugerido no fim passa a ser `rastro analisar` com o caminho completo do HAR, no lugar de `python -m rastro` com só o nome do arquivo, que não funcionava fora da pasta do HAR.
+  - Aceite: num terminal interativo, as duas etapas aparecem com a cobrinha e terminam com `✓`; fora do terminal, uma linha por etapa; o comando sugerido roda de qualquer pasta.
+  - Arquivos: `rastro/pentest/execucao_do_pentest.py`, `rastro/comandos/comando_pentest.py`, `tests/pentest/test_execucao_do_pentest.py`, `tests/comandos/test_comando_pentest.py`, `tests/dubles.py`, `tests/test_fluxo_da_analise.py`, `.kiro/specs/rastro/requirements.md`
+  - Teste: `test_r25_9_*`; a cobrinha no terminal, verificação manual.
+  - Requisito: R25.9, R13.10
+  - Revisão: sem revisor
