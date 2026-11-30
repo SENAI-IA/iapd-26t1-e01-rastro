@@ -122,23 +122,26 @@ Cada análise fica numa pasta nova, em `~/Rastro/relatorios/<site>/<data e hora>
 
 ## Se quiser, confira as proteções do site
 
-Com autorização para testar o site, o Rastro pede de novo algumas páginas da visita (até 20, do mesmo site) e confere se ele devolve as proteções básicas: HTTPS obrigatório, política de conteúdo, cookies protegidos e outras.
+Antes de analisar, o `gravar` e o `analisar` perguntam:
 
-```bash
-rastro pentest site.har --autorizo
+```
+Conferir também as proteções do site site.com.br?
+O Rastro pede de novo até 20 páginas da visita, só leitura, sem login e sem formulários. Responda s só se você tem autorização para testar o site. [s/N]
 ```
 
-Nenhum ataque é feito: só leitura (`GET`, `HEAD` e `OPTIONS`), sem login, sem formulários e sem seguir redirecionamentos. Ficam fora: login e sessão, permissões entre usuários, injeção de código e regras de negócio. Sem `--autorizo`, nada é enviado ao site.
+Responda `s` só com autorização para testar o site. O Rastro confere se ele devolve as proteções básicas (HTTPS obrigatório, política de conteúdo, cookies protegidos e outras), e o resultado entra no mesmo relatório, na aba **Segurança ativa**, com o mapa das proteções e o que corrigir. Com Enter ou `n`, segue só a análise e o terminal mostra o comando para conferir depois.
 
-Ao terminar, a página do resultado abre sozinha no navegador, na aba **Segurança ativa**. Ela fica em `~/Rastro/pentest/<site>/<data e hora>/`, com o `pentest.html` e o `pentest.json`. Para não abrir o navegador, acrescente `--nao-abrir`.
+Nenhum ataque é feito: só leitura (`GET`, `HEAD` e `OPTIONS`), sem login, sem formulários e sem seguir redirecionamentos. Ficam fora: login e sessão, permissões entre usuários, injeção de código e regras de negócio. Sem a sua resposta `s` ou o `--autorizo`, nada é enviado ao site.
 
-Para levar o resultado ao relatório da análise, use o comando que o terminal mostra no fim:
+Para não ter a pergunta, já autorizando:
 
 ```bash
-rastro analisar <caminho>/site.har --pentest <caminho>/pentest.json
+rastro analisar site.har --pentest-ativo --autorizo
 ```
 
-No relatório, ele aparece na aba **Segurança ativa**, separado da nota e do plano de ação. Por que é um comando à parte: [decisão 13](docs/decisoes/13-pentest-por-comando-separado.md).
+Também vale no `gravar`. Para conferir de novo sem analisar, use `rastro pentest site.har --autorizo`: a página do resultado abre sozinha no navegador. O resultado de cada conferência fica em `~/Rastro/pentest/<site>/<data e hora>/`, com o `pentest.html` e o `pentest.json`.
+
+Por que o Rastro pergunta: [decisão 14](docs/decisoes/14-pentest-junto-da-analise.md).
 
 ## Problemas comuns
 
@@ -173,7 +176,7 @@ No relatório, ele aparece na aba **Segurança ativa**, separado da nota e do pl
 - O HAR e o relatório ficam na sua máquina. A análise não acessa o site analisado.
 - Quando o Rastro grava, a gravação fica em `~/Rastro/gravacoes/` e **guarda o seu login no site**. Não compartilhe o arquivo e apague quando não precisar mais. O relatório não traz o login.
 - A IA recebe só trechos de scripts, o nome e a versão das bibliotecas e os dados das falhas, com tokens, chaves e parâmetros de endereço tirados antes.
-- A segurança ativa é opcional: o Rastro só acessa o site quando você roda o `pentest` com `--autorizo`, e o resultado fica separado da nota.
+- A segurança ativa é opcional: o Rastro só acessa o site quando você responde `s` à pergunta ou usa `--autorizo`, e o resultado fica separado da nota.
 
 ## Atualizar e remover
 

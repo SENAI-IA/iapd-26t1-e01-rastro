@@ -42,7 +42,7 @@ Tudo precisa funcionar nos dois.
 
 ## Rede
 
-- Só GitHub Advisory, OSV, NVD e registro do npm (leitura). O comando `pentest --autorizo` é a única exceção adicional: acessa somente o host autorizado, com o escopo e os limites de R25. Os demais comandos, fora `gravar`, nunca acessam o site analisado.
+- Só GitHub Advisory, OSV, NVD e registro do npm (leitura). O pentest (o comando `pentest --autorizo`, ou o `gravar` e o `analisar` com a resposta `s` à pergunta ou `--pentest-ativo --autorizo`) é a única exceção adicional: acessa somente o host autorizado, com o escopo e os limites de R25. Os demais comandos, fora `gravar`, nunca acessam o site analisado.
 - O `pentest` não chama a IA nem as fontes de vulnerabilidades: só lê o HAR e faz sondas HTTP seguras quando a pessoa autoriza.
 - Exceção: no `gravar`, o navegador aberto para a pessoa acessa o site, como se ela navegasse. O robô só segue links do mesmo host, nunca envia formulário.
 - O pacote baixado do npm é lido em memória: nada extraído em disco, nada executado.

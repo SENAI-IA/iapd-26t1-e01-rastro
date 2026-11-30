@@ -10,7 +10,7 @@
 - **Um único ponto de chamada à IA**, que mede tempo e tokens.
 - **Dados separados da apresentação.** O núcleo gera JSON; o React só exibe.
 - **O código segue o fluxo da apresentação:** HAR → identificar → conferir → consultar → calcular → explicar → relatar, nessa ordem em `fluxo_da_analise.py`.
-- **Pentest ativo isolado:** `pentest/` tem fluxo próprio para `pentest --autorizo`; o resultado nunca entra na nota nem no plano (`docs/decisoes/13-pentest-por-comando-separado.md`).
+- **Pentest ativo isolado:** `pentest/` tem fluxo próprio para `pentest --autorizo`, que o `gravar` e o `analisar` também oferecem, com pergunta ou `--pentest-ativo --autorizo` (`comandos/pentest_junto.py`); o resultado nunca entra na nota nem no plano (`docs/decisoes/13-pentest-por-comando-separado.md` e `14-pentest-junto-da-analise.md`).
 
 ## Pastas
 
@@ -19,7 +19,8 @@ rastro/
   cli.py                   entrada do comando rastro: lê os argumentos e despacha para o comando escolhido
   comandos/                um arquivo por comando da linha de comando: comando_analisar.py, comando_gravar.py,
                            comando_pentest.py, comando_como_usar.py, comando_instalar.py, comando_desinstalar.py;
-                           e as peças que eles dividem: argumentos.py, resumo_no_terminal.py, navegador.py, saida_de_erro.py
+                           e as peças que eles dividem: argumentos.py, resumo_no_terminal.py, navegador.py, saida_de_erro.py,
+                           pentest_junto.py (a pergunta e o --pentest-ativo do gravar e do analisar)
   instalacao/              instalar e desinstalar o comando rastro na pasta do usuário: instalador.py (instalar e desinstalar
                            no Unix e no Windows), atalho.py (cria e remove o arquivo do atalho, com a MARCA_DO_ATALHO),
                            path_no_unix.py (bloco do PATH no arquivo do shell), path_no_windows.py (PATH do usuário

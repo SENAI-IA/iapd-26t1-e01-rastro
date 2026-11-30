@@ -6,8 +6,8 @@ from rastro.ia.escolha_da_ia import IA_PADRAO, VARIAVEL_DA_IA
 
 DESCRICAO = (
     "Lê um HAR, identifica as bibliotecas front-end do site e prioriza as falhas "
-    "conhecidas nelas. A análise é passiva; o pentest ativo só roda com comando e "
-    "autorização explícitos."
+    "conhecidas nelas. A análise é passiva; o pentest ativo só roda com autorização "
+    "explícita: a resposta s à pergunta ou --autorizo."
 )
 AJUDA_SEM_IA = "analisa sem IA: não procura bibliotecas em bundles e não explica os achados"
 AJUDA_IA = (
@@ -27,6 +27,13 @@ AJUDA_ROBO = (
 AJUDA_PENTEST = (
     "leva para a aba Segurança ativa o resultado gerado por `rastro pentest` para este mesmo HAR; "
     "não muda a nota nem o plano"
+)
+AJUDA_PENTEST_ATIVO = (
+    "confere também as proteções do site (o mesmo que `rastro pentest`) e leva o resultado "
+    "ao relatório; precisa de --autorizo. Sem a opção, num terminal, o Rastro pergunta antes"
+)
+AJUDA_AUTORIZO = (
+    "com --pentest-ativo, confirma que você tem autorização para enviar requisições ao site"
 )
 AJUDA_PENTEST_COMANDO = (
     "executa validações HTTP seguras no host do HAR; envia requisições somente com --autorizo"
@@ -129,5 +136,7 @@ def adicionar_opcoes_da_analise(comando: argparse.ArgumentParser, pentest: bool 
         help="pasta dos relatórios (padrão: Rastro/relatorios na pasta do usuário)",
     )
     comando.add_argument("--nao-abrir", action="store_true", help=AJUDA_NAO_ABRIR)
+    comando.add_argument("--pentest-ativo", action="store_true", help=AJUDA_PENTEST_ATIVO)
+    comando.add_argument("--autorizo", action="store_true", help=AJUDA_AUTORIZO)
     if pentest:
         comando.add_argument("--pentest", type=Path, metavar="ARQUIVO", help=AJUDA_PENTEST)

@@ -135,10 +135,10 @@ const ABRIR_O_RELATORIO_GRAVADO: DescricaoDoPasso = {
 const VALIDAR_SEGURANCA_ATIVA: DescricaoDoPasso = {
   titulo: "Se quiser, confira as proteções do site",
   texto:
-    "Com autorização para testar o site, o Rastro pede de novo algumas páginas da visita (até 20) e confere se o site devolve as proteções básicas: HTTPS obrigatório, política de conteúdo, cookies protegidos e outras. Nenhum ataque é feito. Depois, leve o `pentest.json` ao relatório.",
+    "Antes de analisar, o Rastro pergunta se você quer conferir também as proteções do site. Responda s só se você tem autorização para testar o site: ele pede de novo algumas páginas da visita (até 20) e confere se o site devolve as proteções básicas, como HTTPS obrigatório, política de conteúdo e cookies protegidos. Nenhum ataque é feito, e o resultado entra no mesmo relatório, na aba Segurança ativa, com o que corrigir. Para não ter a pergunta, use as opções abaixo.",
   comandos: [
-    { sistema: "Testar", texto: "rastro pentest site.har --autorizo" },
-    { sistema: "Relatório", texto: "rastro analisar site.har --pentest <caminho>/pentest.json" },
+    { sistema: "Tudo junto", texto: "rastro analisar site.har --pentest-ativo --autorizo" },
+    { sistema: "Só o pentest", texto: "rastro pentest site.har --autorizo" },
   ],
   observacao: "Escopo: configuração de segurança das respostas, conforme o guia OWASP WSTG. Fora do escopo: login e sessão, permissões entre usuários, injeção de código e regras de negócio.",
   ilustracao: "pentest",
@@ -308,5 +308,5 @@ export const SEUS_DADOS: ItemDoGuia[] = [
   },
   { texto: "A IA recebe só trechos de scripts, o nome e a versão das bibliotecas e os dados dos avisos, com tokens, chaves e parâmetros de endereço tirados antes." },
   { texto: "O GitHub Advisory, o OSV e o registro do npm recebem só o nome e a versão das bibliotecas; o NVD, só o CVE." },
-  { texto: "A segurança ativa é opcional: o Rastro só acessa o site quando você executa o `pentest` com `--autorizo`, e o resultado fica separado da nota." },
+  { texto: "A segurança ativa é opcional: o Rastro só acessa o site quando você responde s à pergunta ou usa `--autorizo`, e o resultado fica separado da nota." },
 ];

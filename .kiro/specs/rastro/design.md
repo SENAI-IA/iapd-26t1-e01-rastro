@@ -5,8 +5,8 @@
 ## 1. Visão geral
 
 ```
-python -m rastro analisar loja.har [--ia kiro|claude|codex] [--sem-ia] [--saida <pasta>] [--nao-abrir] [--pentest <pentest.json>]
-python -m rastro gravar <url> [--robo] [--ia NOME | --sem-ia] [--saida <pasta>] [--nao-abrir]
+python -m rastro analisar loja.har [--ia kiro|claude|codex] [--sem-ia] [--saida <pasta>] [--nao-abrir] [--pentest <pentest.json> | --pentest-ativo --autorizo]
+python -m rastro gravar <url> [--robo] [--ia NOME | --sem-ia] [--saida <pasta>] [--nao-abrir] [--pentest-ativo --autorizo]
 python -m rastro pentest loja.har --autorizo [--saida <pasta>] [--nao-abrir]
 python -m rastro como-usar
 ```
@@ -606,7 +606,7 @@ Base: spike `docs/historico/spike/gravacao-com-playwright.md` e [decisão 12](..
 ### Comando
 
 ```
-rastro gravar <url> [--robo] [--ia NOME | --sem-ia] [--saida PASTA] [--nao-abrir]
+rastro gravar <url> [--robo] [--ia NOME | --sem-ia] [--saida PASTA] [--nao-abrir] [--pentest-ativo --autorizo]
 ```
 
 Ordem em `comandos/comando_gravar.py`, para nada abrir antes de tudo estar pronto:
@@ -668,6 +668,8 @@ O comando `pentest` é separado ([decisão 13](../../../docs/decisoes/13-pentest
 python -m rastro pentest loja.har --autorizo [--saida PASTA] [--nao-abrir]
 python -m rastro analisar loja.har --pentest <caminho>/pentest.json
 ```
+
+O `gravar` e o `analisar` também oferecem o pentest ([decisão 14](../../../docs/decisoes/14-pentest-junto-da-analise.md)): `comandos/pentest_junto.py` confere o pedido (`--pentest-ativo` exige `--autorizo` e não combina com `--pentest`) antes de gravar ou ler o HAR e, num terminal interativo, pergunta antes da análise. Com `s` ou `--pentest-ativo --autorizo`, roda o mesmo `executar_e_gravar_pentest` do comando `pentest` e passa o resultado para `analisar_e_gravar`, que o leva ao relatório sem refazer a análise.
 
 O motor fica isolado em `rastro/pentest/` e usa a biblioteca padrão. `pentest/alvos_da_sonda.py` seleciona no máximo 20 URLs distintas já presentes no HAR, só do mesmo host, sem query, credenciais ou caminhos que pareçam conter segredo. `pentest/sonda.py` envia só `GET`, `HEAD` e `OPTIONS`, sem corpo, cookies ou autorização, com timeout de 5 segundos, pausa entre requisições e sem seguir redirecionamentos.
 

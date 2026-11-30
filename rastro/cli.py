@@ -46,15 +46,37 @@ def rodar_pentest(opcoes: Namespace) -> int:
 def rodar_gravar(opcoes: Namespace) -> int:
     abrir_no_navegador = not opcoes.nao_abrir
     return gravar_e_analisar(
-        opcoes.url, opcoes.saida, opcoes.ia, opcoes.sem_ia, abrir_no_navegador, opcoes.robo
+        opcoes.url,
+        opcoes.saida,
+        opcoes.ia,
+        opcoes.sem_ia,
+        abrir_no_navegador,
+        opcoes.robo,
+        pentest_ativo=opcoes.pentest_ativo,
+        autorizo=opcoes.autorizo,
     )
 
 
 def rodar_analisar(opcoes: Namespace) -> int:
     abrir_no_navegador = not opcoes.nao_abrir
     if opcoes.sem_ia:
-        return analisar_sem_ia(opcoes.har, opcoes.saida, abrir_no_navegador, opcoes.pentest)
-    return analisar_com_ia(opcoes.har, opcoes.saida, opcoes.ia, abrir_no_navegador, opcoes.pentest)
+        return analisar_sem_ia(
+            opcoes.har,
+            opcoes.saida,
+            abrir_no_navegador,
+            opcoes.pentest,
+            pentest_ativo=opcoes.pentest_ativo,
+            autorizo=opcoes.autorizo,
+        )
+    return analisar_com_ia(
+        opcoes.har,
+        opcoes.saida,
+        opcoes.ia,
+        abrir_no_navegador,
+        opcoes.pentest,
+        pentest_ativo=opcoes.pentest_ativo,
+        autorizo=opcoes.autorizo,
+    )
 
 
 COMANDO_PELO_NOME: dict[str, Callable[[Namespace], int]] = {

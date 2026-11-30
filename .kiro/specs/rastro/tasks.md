@@ -939,3 +939,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a animação, verificação manual.
   - Requisito: R25.12, R22.9
   - Revisão: sem revisor
+
+- [x] **T106 Oferecer o pentest no gravar e no analisar, com pergunta ou opção**
+  - Entrega: num terminal interativo, o `gravar` (depois da gravação) e o `analisar` (antes de começar) perguntam se a pessoa quer conferir também as proteções do site; `s` autoriza, roda o pentest e leva o resultado ao mesmo relatório, sem refazer a análise; qualquer outra resposta segue só com a análise e mostra o comando para depois. `--pentest-ativo --autorizo` faz o mesmo sem pergunta. O guia "Como usar", a simulação do terminal e o README mostram o fluxo novo. Decisão 14.
+  - Aceite: `rastro gravar <url>` num terminal pergunta antes da análise e, com `s`, o relatório abre com a aba Segurança ativa; Enter segue sem acessar o site; fora do terminal nada é perguntado; `--pentest-ativo` sem `--autorizo` encerra antes de abrir o navegador.
+  - Arquivos: `rastro/comandos/pentest_junto.py`, `rastro/comandos/comando_pentest.py`, `rastro/comandos/comando_analisar.py`, `rastro/comandos/comando_gravar.py`, `rastro/comandos/argumentos.py`, `rastro/cli.py`, `tests/comandos/test_pentest_junto.py`, `frontend/src/conteudo/guia.ts`, `frontend/src/conteudo/simulacoesDoGuia.ts`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`, `.kiro/steering/structure.md`, `.kiro/steering/tech.md`, `docs/decisoes/13-pentest-por-comando-separado.md`, `docs/decisoes/14-pentest-junto-da-analise.md`, `README.md`
+  - Teste: `test_r25_17_*`, `test_r25_18_*`; a pergunta no terminal, verificação manual.
+  - Requisito: R25.17, R25.18
+  - Revisão: sem revisor

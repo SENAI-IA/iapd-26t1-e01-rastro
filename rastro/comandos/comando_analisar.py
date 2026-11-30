@@ -3,6 +3,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from rastro.comandos.argumentos import AJUDA_SEM_IA
+from rastro.comandos.pentest_junto import conferir_o_pedido, pentest_pedido_junto
 from rastro.comandos.resumo_no_terminal import AVISO_SEM_IA, mostrar_resultado
 from rastro.comandos.saida_de_erro import encerrar_com_erro
 from rastro.fluxo_da_analise import analisar
@@ -60,16 +61,23 @@ def analisar_com_ia(
     opcao_da_ia: str | None,
     abrir_no_navegador: bool,
     caminho_pentest: Path | None,
+    pentest_ativo: bool = False,
+    autorizo: bool = False,
 ) -> int:
     try:
+        conferir_o_pedido(pentest_ativo, autorizo, caminho_pentest is not None)
         cliente_de_ia = montar_cliente_de_ia(opcao_da_ia)
-    except IAInvalida as erro:
+    except (IAInvalida, ErroNoPentest) as erro:
         return encerrar_com_erro(str(erro))
     except CLIDaIAAusente as erro:
         return encerrar_com_erro(f"{erro}. Escolha outra IA com --ia. {SUGESTAO_SEM_IA}")
-    avisar_analise_com_ia(cliente_de_ia)
-    return analisar_e_gravar(
-        caminho_har, pasta_de_saida, cliente_de_ia, abrir_no_navegador, caminho_pentest
+    return pentest_e_analise(
+        caminho_har,
+        pasta_de_saida,
+        cliente_de_ia,
+        abrir_no_navegador,
+        caminho_pentest,
+        pentest_ativo,
     )
 
 
@@ -84,9 +92,50 @@ def analisar_sem_ia(
     pasta_de_saida: Path | None,
     abrir_no_navegador: bool,
     caminho_pentest: Path | None,
+    pentest_ativo: bool = False,
+    autorizo: bool = False,
 ) -> int:
-    avisar_analise_sem_ia()
-    return analisar_e_gravar(caminho_har, pasta_de_saida, None, abrir_no_navegador, caminho_pentest)
+    try:
+        conferir_o_pedido(pentest_ativo, autorizo, caminho_pentest is not None)
+    except ErroNoPentest as erro:
+        return encerrar_com_erro(str(erro))
+    return pentest_e_analise(
+        caminho_har, pasta_de_saida, None, abrir_no_navegador, caminho_pentest, pentest_ativo
+    )
+
+
+def pentest_e_analise(
+    caminho_har: Path,
+    pasta_de_saida: Path | None,
+    cliente_de_ia: ClienteDeIA | None,
+    abrir_no_navegador: bool,
+    caminho_pentest: Path | None,
+    pentest_ativo: bool,
+    gravado_pelo_rastro: bool = False,
+) -> int:
+    pentest = None
+    if caminho_pentest is None:
+        try:
+            pentest = pentest_pedido_junto(caminho_har, pentest_ativo)
+        except (ErroAoLerHar, ErroNoPentest) as erro:
+            return encerrar_com_erro(str(erro))
+    avisar_a_analise(cliente_de_ia)
+    return analisar_e_gravar(
+        caminho_har,
+        pasta_de_saida,
+        cliente_de_ia,
+        abrir_no_navegador,
+        caminho_pentest,
+        gravado_pelo_rastro,
+        pentest,
+    )
+
+
+def avisar_a_analise(cliente_de_ia: ClienteDeIA | None) -> None:
+    if cliente_de_ia is None:
+        avisar_analise_sem_ia()
+    else:
+        avisar_analise_com_ia(cliente_de_ia)
 
 
 def analisar_e_gravar(
@@ -96,9 +145,10 @@ def analisar_e_gravar(
     abrir_no_navegador: bool,
     caminho_pentest: Path | None = None,
     gravado_pelo_rastro: bool = False,
+    pentest_feito_agora: ResultadoDoPentest | None = None,
 ) -> int:
     try:
-        pentest = carregar_pentest_pedido(caminho_pentest, caminho_har)
+        pentest = pentest_feito_agora or carregar_pentest_pedido(caminho_pentest, caminho_har)
         analise = analisar_mostrando_o_andamento(caminho_har, cliente_de_ia, gravado_pelo_rastro)
     except (ErroAoLerHar, ErroNoPentest) as erro:
         return encerrar_com_erro(str(erro))

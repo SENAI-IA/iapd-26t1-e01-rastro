@@ -33,6 +33,26 @@ const FIM_DA_ANALISE: LinhaDaSimulacao[] = [
   { saida: "Resumo: site.com.br · bibliotecas: 4 (1 com falhas) · achados: 4 · nota máxima: 8,4", tom: "forte" },
 ];
 
+const PASTA_DO_PENTEST = "~/Rastro/pentest/site.com.br/2026-11-27_09-41-02";
+
+const PERGUNTA_DO_PENTEST: LinhaDaSimulacao = {
+  pergunta:
+    "Conferir também as proteções do site site.com.br? O Rastro pede de novo até 20 páginas da visita, só leitura, sem login e sem formulários. Responda s só se você tem autorização para testar o site. [s/N] ",
+  resposta: "s",
+};
+
+const PENTEST_JUNTO: LinhaDaSimulacao[] = [
+  { saida: "Validações de segurança ativas executadas pelo Rastro com autorização explícita. Ele usa somente GET, HEAD e OPTIONS, sem corpo, cookies ou cabeçalhos de autenticação.", tom: "fraco" },
+  { etapa: "[1/2] Lendo o HAR e escolhendo os endereços", tempo: "0:00", espera: 500 },
+  { etapa: "[2/2] Conferindo as proteções nas respostas do site · 20 de 20", tempo: "0:04", espera: 1600 },
+  { saida: `Pentest gravado em: ${PASTA_DO_PENTEST}`, tom: "fraco" },
+];
+
+const FIM_COM_O_PENTEST: LinhaDaSimulacao[] = [
+  ...FIM_DA_ANALISE,
+  { saida: "Segurança ativa: 74 falharam, 121 passaram, 0 não verificadas, na aba Segurança ativa. Não muda a nota nem o plano de ação.", tom: "forte" },
+];
+
 export const SIMULACOES_DO_GUIA: Record<TerminalDoGuia, SimulacaoDoPasso> = {
   instalar: {
     previa: [
@@ -80,9 +100,11 @@ export const SIMULACOES_DO_GUIA: Record<TerminalDoGuia, SimulacaoDoPasso> = {
       { etapa: "Salvando a gravação", tempo: "0:01", espera: 600 },
       { saida: "Visita gravada em: ~/Rastro/gravacoes/site.com.br.har" },
       { saida: "Atenção: este HAR guarda a sessão do site (cabeçalhos Cookie e Set-Cookie). Não compartilhe o arquivo.", tom: "fraco" },
+      PERGUNTA_DO_PENTEST,
+      ...PENTEST_JUNTO,
       { saida: "Análise com a IA kiro. Cada chamada à IA pode levar até 2 minutos." },
       ...ETAPAS_DA_ANALISE,
-      ...FIM_DA_ANALISE,
+      ...FIM_COM_O_PENTEST,
     ],
   },
   robo: {
@@ -124,20 +146,16 @@ export const SIMULACOES_DO_GUIA: Record<TerminalDoGuia, SimulacaoDoPasso> = {
   },
   pentest: {
     previa: [
-      { comando: "rastro pentest site.har --autorizo" },
-      { saida: "Resumo: 74 falharam, 121 passaram, 0 não verificadas…", tom: "forte" },
-      { saida: "Pentest gravado em: …/pentest.json", tom: "destaque" },
+      { comando: "rastro analisar site.har --pentest-ativo --autorizo" },
+      { etapa: "[2/2] Conferindo as proteções nas respostas do site · 20 de 20", tempo: "0:04" },
+      { saida: "Segurança ativa: 74 falharam, 121 passaram, 0 não verificadas…", tom: "forte" },
     ],
     completa: [
-      { comando: "rastro pentest site.har --autorizo" },
-      { saida: "Validações de segurança ativas executadas pelo Rastro com autorização explícita. Ele usa somente GET, HEAD e OPTIONS, sem corpo, cookies ou cabeçalhos de autenticação.", tom: "fraco", espera: 1600 },
-      { saida: "Site: site.com.br · requisições enviadas: 20" },
-      { saida: "Resumo: 74 falharam, 121 passaram, 0 não verificadas, 177 requisições ignoradas", tom: "forte" },
-      { saida: "Escopo: configuração de segurança das respostas, conforme o guia OWASP WSTG.", tom: "fraco" },
-      { saida: "Pentest gravado em: ~/Rastro/pentest/site.com.br/2026-11-27_10-02-11/pentest.json", tom: "destaque" },
-      { comando: "rastro analisar site.har --pentest ~/Rastro/pentest/site.com.br/2026-11-27_10-02-11/pentest.json" },
+      { comando: "rastro analisar site.har --pentest-ativo --autorizo" },
+      ...PENTEST_JUNTO,
+      { saida: "Análise com a IA kiro. Cada chamada à IA pode levar até 2 minutos; o que ela sugere passa pelas travas antes do relatório." },
       ...ETAPAS_DA_ANALISE,
-      ...FIM_DA_ANALISE,
+      ...FIM_COM_O_PENTEST,
     ],
   },
 };

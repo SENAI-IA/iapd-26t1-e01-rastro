@@ -42,14 +42,14 @@ from rastro.captura.robo import (
 from rastro.captura.sessao import FalhaAoNavegar, SessaoDeGravacao
 from rastro.comandos.comando_analisar import (
     SUGESTAO_SEM_IA,
-    analisar_e_gravar,
-    avisar_analise_com_ia,
-    avisar_analise_sem_ia,
     montar_cliente_de_ia,
+    pentest_e_analise,
 )
+from rastro.comandos.pentest_junto import conferir_o_pedido
 from rastro.comandos.saida_de_erro import encerrar_com_erro
 from rastro.ia.cliente import ClienteDeIA
 from rastro.ia.escolha_da_ia import CLIDaIAAusente, IAInvalida
+from rastro.pentest.erros import ErroNoPentest
 from rastro.terminal.formatacao import escrever_tempo
 from rastro.terminal.linha_ao_vivo import LinhaAoVivo
 
@@ -126,12 +126,15 @@ def gravar_e_analisar(
     sem_ia: bool,
     abrir_no_navegador: bool,
     usar_robo: bool = False,
+    pentest_ativo: bool = False,
+    autorizo: bool = False,
 ) -> int:
     try:
+        conferir_o_pedido(pentest_ativo, autorizo, tem_arquivo=False)
         preparada = preparar_a_gravacao(url, opcao_da_ia, sem_ia)
     except CLIDaIAAusente as erro:
         return encerrar_com_erro(f"{erro}. Escolha outra IA com --ia. {SUGESTAO_SEM_IA}")
-    except (UrlInvalida, IAInvalida, PlaywrightAusente, GravacaoJaExiste) as erro:
+    except (UrlInvalida, IAInvalida, PlaywrightAusente, GravacaoJaExiste, ErroNoPentest) as erro:
         return encerrar_com_erro(str(erro))
     try:
         requisicoes = gravar_visita(url, preparada.host, preparada.har, usar_robo)
@@ -142,12 +145,13 @@ def gravar_e_analisar(
     if problema is not None:
         return encerrar_com_erro(problema)
     mostrar_har_gravado(preparada.har)
-    avisar_a_analise(preparada.cliente_de_ia)
-    return analisar_e_gravar(
+    return pentest_e_analise(
         preparada.har,
         pasta_de_saida,
         preparada.cliente_de_ia,
         abrir_no_navegador,
+        caminho_pentest=None,
+        pentest_ativo=pentest_ativo,
         gravado_pelo_rastro=True,
     )
 
@@ -179,13 +183,6 @@ def mostrar_har_gravado(har: Path) -> None:
     print(TEXTO_HAR_GRAVADO.format(har=har))
     print(AVISO_SESSAO_NO_HAR)
     print()
-
-
-def avisar_a_analise(cliente_de_ia: ClienteDeIA | None) -> None:
-    if cliente_de_ia is None:
-        avisar_analise_sem_ia()
-    else:
-        avisar_analise_com_ia(cliente_de_ia)
 
 
 def gravar_visita(url: str, host: str, har: Path, usar_robo: bool) -> int:
