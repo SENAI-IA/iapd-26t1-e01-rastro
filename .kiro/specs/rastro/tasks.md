@@ -979,3 +979,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor
+
+- [x] **T111 Publicar no GitHub Pages os slides da apresentação final**
+  - Entrega: o deck da apresentação final (HTML único, sem nada carregado de fora) entra em `docs/apresentacao/deck.html`; na página inicial, o cartão "Apresentação" passa a abrir o deck, e o acompanhamento do projeto ganha o cartão "Acompanhamento".
+  - Aceite: o cartão "Apresentação" abre o deck no Pages, e as setas do teclado avançam os slides. *(verificação manual no navegador)*
+  - Arquivos: `docs/apresentacao/deck.html`, `docs/index.html`
+  - Teste: a página, verificação manual.
+  - Requisito: entregável do curso
+  - Revisão: sem revisor

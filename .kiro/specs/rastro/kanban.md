@@ -125,7 +125,8 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T107** Distinguir a Segurança ativa do Painel pela cor · ajustes do relatório · sem revisor · commit 18b2858 · 30/11
 - [ ] **T108** Dar a cada aba a sua cor, como as seções do riskmap · ajustes do relatório · sem revisor · commit 8b219e1 · 30/11
 - [ ] **T109** Mostrar no Como usar o comando que já confere a segurança ativa · ajustes do relatório · sem revisor · commit 5473e96 · 30/11
-- [ ] **T110** Publicar no GitHub Pages a página inicial, a apresentação, a arquitetura, a cobertura e relatórios de exemplo · ajustes do relatório · sem revisor · 30/11
+- [ ] **T110** Publicar no GitHub Pages a página inicial, a apresentação, a arquitetura, a cobertura e relatórios de exemplo · ajustes do relatório · sem revisor · commit bd17b05 · 30/11
+- [ ] **T111** Publicar no GitHub Pages os slides da apresentação final · ajustes do relatório · sem revisor · 30/11
 
 ## A fazer
 
