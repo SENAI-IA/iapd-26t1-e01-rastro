@@ -971,3 +971,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: o guia, verificação manual.
   - Requisito: R23.5, R25.18
   - Revisão: sem revisor
+
+- [x] **T110 Publicar no GitHub Pages a página inicial, a apresentação, a arquitetura, a cobertura e relatórios de exemplo**
+  - Entrega: a raiz do Pages (`main` → `/docs`) dava 404 por não ter `index.html`. `docs/index.html` passa a ser a página inicial, nas cores da arquitetura e nos dois temas, com links para a apresentação do projeto, a arquitetura, a cobertura dos testes e três relatórios de exemplo em `docs/exemplos/`, gerados com `--sem-ia` a partir dos HARs de `avaliacao/` (WebGoat, Drupal e Juice Shop).
+  - Aceite: https://senai-ia.github.io/iapd-26t1-e01-rastro/ abre a página inicial, e cada cartão abre a sua página; em 390px não há rolagem lateral. *(verificação manual no navegador)*
+  - Arquivos: `docs/index.html`, `docs/exemplos/webgoat.html`, `docs/exemplos/drupal.html`, `docs/exemplos/juiceshop.html`
+  - Teste: a página, verificação manual.
+  - Requisito: entregável do curso
+  - Revisão: sem revisor

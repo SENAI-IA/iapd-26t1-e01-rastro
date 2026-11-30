@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastro</title>
+<style>
+:root {
+  --fundo: #F5F8F9;
+  --superficie: #FFFFFF;
+  --texto: #142228;
+  --texto-suave: #4E6670;
+  --linha: #C3D2D8;
+  --destaque: #0F5F7A;
+  --destaque-fundo: #E1EEF2;
+  --fonte-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "IBM Plex Sans Condensed", "Arial Narrow", "IBM Plex Sans", sans-serif;
+  --raio: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #0E171B; --superficie: #16232A; --texto: #E3ECEF; --texto-suave: #9AB0B8;
+    --linha: #2E434C; --destaque: #5BB9D4; --destaque-fundo: #173540;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #0E171B; --superficie: #16232A; --texto: #E3ECEF; --texto-suave: #9AB0B8;
+  --linha: #2E434C; --destaque: #5BB9D4; --destaque-fundo: #173540;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 var(--fonte-texto);
+}
+main { max-width: 880px; margin: 0 auto; padding: 40px 16px 64px; }
+h1 { font: 600 2.2rem/1.1 var(--fonte-titulo); margin: 0 0 8px; color: var(--destaque); }
+.lead { color: var(--texto-suave); margin: 0 0 32px; max-width: 62ch; }
+h2 { font: 600 1.25rem/1.2 var(--fonte-titulo); margin: 32px 0 12px; }
+.secao-nota { color: var(--texto-suave); margin: -4px 0 12px; font-size: .95rem; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+a.cartao {
+  display: block; height: 100%;
+  padding: 16px; border: 1px solid var(--linha); border-radius: var(--raio);
+  background: var(--superficie); color: inherit; text-decoration: none;
+}
+a.cartao:hover, a.cartao:focus-visible { border-color: var(--destaque); background: var(--destaque-fundo); outline: none; }
+.cartao strong { display: block; color: var(--destaque); margin-bottom: 4px; }
+.cartao span { color: var(--texto-suave); font-size: .95rem; }
+footer { margin-top: 48px; color: var(--texto-suave); font-size: .9rem; }
+footer a { color: var(--destaque); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rastro</h1>
+  <p class="lead">O Rastro descobre as bibliotecas JavaScript que um site usa e as falhas de segurança conhecidas nelas, a partir da gravação de uma visita (HAR). Aqui ficam as páginas do projeto.</p>
+
+  <h2>Projeto</h2>
+  <ul>
+    <li><a class="cartao" href="apresentacao/status-rastro.html"><strong>Apresentação</strong><span>Onde o projeto está e o que foi entregue.</span></a></li>
+    <li><a class="cartao" href="arquitetura/arquitetura.html"><strong>Arquitetura</strong><span>As partes do Rastro e como a análise passa por elas.</span></a></li>
+    <li><a class="cartao" href="cobertura/html/index.html"><strong>Cobertura dos testes</strong><span>Quanto do código os testes exercitam, arquivo por arquivo.</span></a></li>
+  </ul>
+
+  <h2>Relatórios de exemplo</h2>
+  <p class="secao-nota">Gerados sem IA a partir dos HARs de <code>avaliacao/</code>, em 30/11/2026.</p>
+  <ul>
+    <li><a class="cartao" href="exemplos/webgoat.html"><strong>OWASP WebGoat</strong><span>Bibliotecas servidas uma a uma: 6 com falhas, 20 achados.</span></a></li>
+    <li><a class="cartao" href="exemplos/drupal.html"><strong>Drupal 8</strong><span>Várias bibliotecas num script só: 4 com falhas, 10 achados.</span></a></li>
+    <li><a class="cartao" href="exemplos/juiceshop.html"><strong>OWASP Juice Shop</strong><span>Bundle moderno: sem IA nenhuma biblioteca aparece. É o caso da IA.</span></a></li>
+  </ul>
+
+  <footer>Código e instalação: <a href="https://github.com/SENAI-IA/iapd-26t1-e01-rastro">github.com/SENAI-IA/iapd-26t1-e01-rastro</a></footer>
+</main>
+</body>
+</html>
