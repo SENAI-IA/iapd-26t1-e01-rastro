@@ -963,3 +963,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: as abas, verificação manual.
   - Requisito: R25.12
   - Revisão: sem revisor
+
+- [x] **T109 Mostrar no Como usar o comando que já confere a segurança ativa**
+  - Entrega: nos passos que rodam o Rastro (DevTools, o Rastro grava, o robô), o "Como usar" troca as duas linhas iguais de Linux e Windows por "Análise" e "Análise + segurança ativa" (`--pentest-ativo --autorizo`), com o aviso de usar só com autorização; o passo da segurança ativa explica a pergunta e deixa o `rastro pentest` para conferir depois; o README ganha o mesmo comando em cada modo. O rótulo passa para cima do comando, e cada palavra do comando fica inteira, para a linha só quebrar nos espaços.
+  - Aceite: os três modos mostram o comando com a segurança ativa, e "Copiar" copia o comando inteiro; em 400px e no desktop nenhuma opção é partida e não há rolagem lateral. *(verificação manual na tela)*
+  - Arquivos: `frontend/src/conteudo/guia.ts`, `frontend/src/guia/ComandosDoPasso.tsx`, `frontend/src/guia/PassoDoGuia.css`, `rastro/relatorio/modelo.html`, `README.md`, `.kiro/specs/rastro/requirements.md`
+  - Teste: o guia, verificação manual.
+  - Requisito: R23.5, R25.18
+  - Revisão: sem revisor

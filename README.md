@@ -68,6 +68,12 @@ rastro --help
    rastro analisar site.har
    ```
 
+   Antes de analisar, o Rastro pergunta se você quer conferir também as proteções do site ([segurança ativa](#se-quiser-confira-as-proteções-do-site)). Para já conferir, sem a pergunta, e só com autorização para testar o site:
+
+   ```bash
+   rastro analisar site.har --pentest-ativo --autorizo
+   ```
+
    Com IA, pode levar alguns minutos: o terminal mostra a etapa e o tempo, e enquanto o sinal no começo da linha girar, o Rastro está trabalhando. Para outra IA, acrescente `--ia claude` ou `--ia codex`. Sem CLI de IA, acrescente `--sem-ia`.
 
 Sem site para testar? Use um dos exemplos que vêm com o Rastro (WebGoat, Drupal e Juice Shop, descritos em [`avaliacao/`](avaliacao/README.md)):
@@ -91,6 +97,12 @@ rastro analisar ~/.local/share/rastro/avaliacao/webgoat.har
    rastro gravar https://site.com.br
    ```
 
+   Antes de analisar, o Rastro pergunta se você quer conferir também as proteções do site ([segurança ativa](#se-quiser-confira-as-proteções-do-site)). Para já conferir, sem a pergunta, e só com autorização para testar o site:
+
+   ```bash
+   rastro gravar https://site.com.br --pentest-ativo --autorizo
+   ```
+
 3. **Navegue e feche a janela.** Passe pelas páginas que importam. O terminal mostra o tempo e quantas requisições já foram gravadas. Quando terminar, feche a janela (ou aperte `Ctrl + C` no terminal). A análise roda e o relatório abre.
 
 Sem CLI de IA, acrescente `--sem-ia` no fim do comando.
@@ -102,6 +114,12 @@ Sem CLI de IA, acrescente `--sem-ia` no fim do comando.
 
    ```bash
    rastro gravar https://site.com.br --robo
+   ```
+
+   Antes de analisar, o Rastro pergunta se você quer conferir também as proteções do site ([segurança ativa](#se-quiser-confira-as-proteções-do-site)). Para já conferir, sem a pergunta, e só com autorização para testar o site:
+
+   ```bash
+   rastro gravar https://site.com.br --robo --pentest-ativo --autorizo
    ```
 
 3. **Entre e aperte Enter.** Se o site pede login, entre na janela que abriu. Depois, volte ao terminal e aperte `Enter`.

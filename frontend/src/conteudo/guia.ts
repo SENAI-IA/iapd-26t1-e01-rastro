@@ -133,13 +133,10 @@ const ABRIR_O_RELATORIO_GRAVADO: DescricaoDoPasso = {
 };
 
 const VALIDAR_SEGURANCA_ATIVA: DescricaoDoPasso = {
-  titulo: "Se quiser, confira as proteções do site",
+  titulo: "Responda se quer conferir as proteções do site",
   texto:
-    "Antes de analisar, o Rastro pergunta se você quer conferir também as proteções do site. Responda s só se você tem autorização para testar o site: ele pede de novo algumas páginas da visita (até 20) e confere se o site devolve as proteções básicas, como HTTPS obrigatório, política de conteúdo e cookies protegidos. Nenhum ataque é feito, e o resultado entra no mesmo relatório, na aba Segurança ativa, com o que corrigir. Para não ter a pergunta, use as opções abaixo.",
-  comandos: [
-    { sistema: "Tudo junto", texto: "rastro analisar site.har --pentest-ativo --autorizo" },
-    { sistema: "Só o pentest", texto: "rastro pentest site.har --autorizo" },
-  ],
+    "Se você rodou o comando sem a segurança ativa, antes de analisar o Rastro pergunta se você quer conferir também as proteções do site. Responda s só se você tem autorização para testar o site: ele pede de novo algumas páginas da visita (até 20) e confere se o site devolve as proteções básicas, como HTTPS obrigatório, política de conteúdo e cookies protegidos. Nenhum ataque é feito, e o resultado entra no mesmo relatório, na aba Segurança ativa, com o que corrigir. Com Enter, segue só a análise.",
+  comandos: [{ sistema: "Conferir depois", texto: "rastro pentest site.har --autorizo" }],
   observacao: "Escopo: configuração de segurança das respostas, conforme o guia OWASP WSTG. Fora do escopo: login e sessão, permissões entre usuários, injeção de código e regras de negócio.",
   ilustracao: "pentest",
 };
@@ -181,10 +178,10 @@ const PASSOS_PELO_DEVTOOLS: DescricaoDoPasso[] = [
   {
     titulo: "Rode o Rastro",
     texto:
-      "Abra o terminal na pasta onde salvou o `site.har` e rode o comando. Com IA, pode levar alguns minutos: o terminal mostra a etapa e o tempo, e enquanto o sinal no começo da linha girar, o Rastro está trabalhando. No fim, ele mostra o resumo e onde gravou o relatório.",
+      "Abra o terminal na pasta onde salvou o `site.har` e rode o comando. Com IA, pode levar alguns minutos: o terminal mostra a etapa e o tempo, e enquanto o sinal no começo da linha girar, o Rastro está trabalhando. No fim, ele mostra o resumo e onde gravou o relatório. Com o segundo comando, o Rastro também confere as proteções do site, sem perguntar: use só se você tem autorização para testar o site.",
     comandos: [
-      { sistema: "Linux", texto: "rastro analisar site.har" },
-      { sistema: "Windows", texto: "rastro analisar site.har" },
+      { sistema: "Análise", texto: "rastro analisar site.har" },
+      { sistema: "Análise + segurança ativa", texto: "rastro analisar site.har --pentest-ativo --autorizo" },
     ],
     observacao: "Sem CLI de IA, acrescente `--sem-ia`: nota, prioridade e plano são os mesmos, mas bibliotecas em bundles não são procuradas e os achados ficam sem explicação.",
     ilustracao: "terminal",
@@ -199,10 +196,10 @@ const PASSOS_COM_O_RASTRO_GRAVANDO: DescricaoDoPasso[] = [
   {
     titulo: "Comece a gravar",
     texto:
-      "Rode o comando trocando o endereço pelo do site que você quer analisar. O Chrome (ou o Edge) abre sozinho nesse site.",
+      "Rode o comando trocando o endereço pelo do site que você quer analisar. O Chrome (ou o Edge) abre sozinho nesse site. Com o segundo comando, o Rastro também confere as proteções do site, sem perguntar: use só se você tem autorização para testar o site.",
     comandos: [
-      { sistema: "Linux", texto: "rastro gravar https://site.com.br" },
-      { sistema: "Windows", texto: "rastro gravar https://site.com.br" },
+      { sistema: "Análise", texto: "rastro gravar https://site.com.br" },
+      { sistema: "Análise + segurança ativa", texto: "rastro gravar https://site.com.br --pentest-ativo --autorizo" },
     ],
     observacao: "Sem CLI de IA, acrescente `--sem-ia` no fim do comando.",
     ilustracao: "gravar",
@@ -224,10 +221,10 @@ const PASSOS_COM_O_ROBO: DescricaoDoPasso[] = [
   {
     titulo: "Chame o robô",
     texto:
-      "Rode o comando trocando o endereço pelo do site que você quer analisar. O Chrome (ou o Edge) abre sozinho nesse site.",
+      "Rode o comando trocando o endereço pelo do site que você quer analisar. O Chrome (ou o Edge) abre sozinho nesse site. Com o segundo comando, o Rastro também confere as proteções do site, sem perguntar: use só se você tem autorização para testar o site.",
     comandos: [
-      { sistema: "Linux", texto: "rastro gravar https://site.com.br --robo" },
-      { sistema: "Windows", texto: "rastro gravar https://site.com.br --robo" },
+      { sistema: "Análise", texto: "rastro gravar https://site.com.br --robo" },
+      { sistema: "Análise + segurança ativa", texto: "rastro gravar https://site.com.br --robo --pentest-ativo --autorizo" },
     ],
     observacao: "Em produção, não use um usuário administrador ou com acesso a dados sensíveis: um link comum pode aprovar, arquivar ou enviar algo. Nesse caso, escolha \"O Rastro grava\" e navegue você mesmo.",
     ilustracao: "robo",

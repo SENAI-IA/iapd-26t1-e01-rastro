@@ -71,8 +71,9 @@
 
 .passo-do-guia__comando {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 6px 6px 6px 10px;
   border-radius: var(--raio-pequeno);
   background: var(--cor-fundo);
@@ -80,7 +81,7 @@
 }
 
 .passo-do-guia__sistema {
-  min-width: 56px;
+  flex-basis: 100%;
   color: var(--cor-texto-suave);
   font-size: 12px;
   font-weight: 600;
@@ -91,7 +92,11 @@
   min-width: 0;
   font-family: var(--fonte-mono);
   font-size: 13px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.passo-do-guia__palavra {
+  white-space: nowrap;
 }
 
 .passo-do-guia__comando .passo-do-guia__copiar {

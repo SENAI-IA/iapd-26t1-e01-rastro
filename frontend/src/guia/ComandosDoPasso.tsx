@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Comando } from "../conteudo/guia.ts";
 
 interface Props {
@@ -50,7 +50,14 @@ export default function ComandosDoPasso({ comandos }: Props) {
       {comandos.map((comando) => (
         <div key={comando.sistema} className="passo-do-guia__comando">
           <span className="passo-do-guia__sistema">{comando.sistema}</span>
-          <code>{comando.texto}</code>
+          <code>
+            {comando.texto.split(" ").map((palavra, posicao) => (
+              <Fragment key={posicao}>
+                {posicao > 0 && " "}
+                <span className="passo-do-guia__palavra">{palavra}</span>
+              </Fragment>
+            ))}
+          </code>
           <button
             type="button"
             className="passo-do-guia__copiar"
