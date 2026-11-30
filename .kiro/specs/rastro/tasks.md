@@ -923,3 +923,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: `test_r25_16_*`; a página, verificação manual.
   - Requisito: R25.16
   - Revisão: sem revisor
+
+- [x] **T104 Mostrar o pentest nas zonas do painel, com o mapa e o que fazer**
+  - Entrega: a aba "Segurança ativa" ganha o cabeçalho "Site testado" e as zonas do painel: "Conferido", com o mapa proteção × endereço e a manchete; "Agir", com "O que fazer agora" no formato do plano de ação (o que fazer em linguagem simples, exemplo, o que o Rastro viu, quem resolve e a task para copiar); e "Detalhes", com o escopo e as listas de antes.
+  - Aceite: quem não é da área lê na zona "Agir" o que corrigir e a quem pedir; clicar numa proteção do mapa abre o item dela nos detalhes; o mapa mostra o endereço sob o mouse; funciona nos dois temas e em 400px sem rolagem lateral. *(verificação manual na tela)*
+  - Arquivos: `frontend/src/segurancaAtiva/MapaDasProtecoes.*`, `frontend/src/segurancaAtiva/MancheteDoMapa.tsx`, `frontend/src/segurancaAtiva/mapaDasProtecoes.ts`, `frontend/src/segurancaAtiva/acoesDoPentest.ts`, `frontend/src/segurancaAtiva/CabecalhoDoPentest.tsx`, `frontend/src/segurancaAtiva/ZonaDoPentest.tsx`, `frontend/src/segurancaAtiva/PainelDaSegurancaAtiva.*`, `frontend/src/segurancaAtiva/ItemDaSegurancaAtiva.tsx`, `frontend/src/conteudo/segurancaAtiva.ts`, `frontend/src/zonas/agir/PlanoDeAcao.tsx`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`, `.kiro/steering/frontend-react.md`, `docs/decisoes/13-pentest-por-comando-separado.md`; saem `DadosDaExecucao.tsx` e `ResumoDoPentest.tsx`
+  - Teste: a aba, verificação manual.
+  - Requisito: R25.12
+  - Revisão: sem revisor

@@ -2,16 +2,19 @@ import type { Acao } from "../../relatorio/tiposDoRelatorio.ts";
 import ItemDoPlanoDeAcao from "./ItemDoPlanoDeAcao.tsx";
 import "./PlanoDeAcao.css";
 
+const EXPLICACAO_DA_ANALISE = "Correções em ordem de prioridade e, dentro dela, da maior nota para a menor.";
+
 interface Props {
   acoes: Acao[];
   aoAbrirTarefa: (acao: Acao) => void;
+  explicacao?: string;
 }
 
-export default function PlanoDeAcao({ acoes, aoAbrirTarefa }: Props) {
+export default function PlanoDeAcao({ acoes, aoAbrirTarefa, explicacao = EXPLICACAO_DA_ANALISE }: Props) {
   const cabecalho = (
     <div>
       <h2 id="plano-de-acao-titulo">O que fazer agora</h2>
-      <p>Correções em ordem de prioridade e, dentro dela, da maior nota para a menor.</p>
+      <p>{explicacao}</p>
     </div>
   );
   if (acoes.length === 0) {

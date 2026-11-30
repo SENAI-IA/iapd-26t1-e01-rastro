@@ -5,6 +5,7 @@ import Selo, { type TomDoSelo } from "../basicos/Selo.tsx";
 import Termo from "../basicos/Termo.tsx";
 import ListaDeEnderecos from "./ListaDeEnderecos.tsx";
 import { contarEnderecos, type ValidacaoAgrupada, type Veredito } from "./agruparValidacoes.ts";
+import { idDaProtecao } from "./mapaDasProtecoes.ts";
 import { semRepetir } from "../calculosDeTela/semRepetir.ts";
 import { comPlural } from "../formatacao/formato.ts";
 import "./ItemDaSegurancaAtiva.css";
@@ -50,7 +51,7 @@ export default function ItemDaSegurancaAtiva({ grupo }: Props) {
   const aparencia = APARENCIA_DO_VEREDITO[grupo.veredito];
   const referencia = grupo.validacoes[0]?.referencia ?? null;
   return (
-    <li className={`item-da-seguranca-ativa item-da-seguranca-ativa--${grupo.veredito}`}>
+    <li id={idDaProtecao(grupo)} className={`item-da-seguranca-ativa item-da-seguranca-ativa--${grupo.veredito}`}>
       <details>
         <summary className="item-da-seguranca-ativa__resumo">
           <span className="item-da-seguranca-ativa__seta"><Icone nome="seta" /></span>

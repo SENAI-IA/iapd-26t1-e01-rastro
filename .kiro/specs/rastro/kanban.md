@@ -118,7 +118,8 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T100** Girar a cobrinha no começo da linha do terminal, como no riskmap · ajustes do relatório · sem revisor · commit f491b9c · 27/11
 - [ ] **T101** Simular o terminal nos passos do Como usar e baixar o guia · ajustes do relatório · sem revisor · commit 6bb8a82 · 27/11
 - [ ] **T102** Mostrar o andamento do pentest no terminal, como na análise · ajustes do relatório · sem revisor · commit 05d1611 · 30/11
-- [ ] **T103** Abrir o resultado do pentest numa página própria · ajustes do relatório · sem revisor · 30/11
+- [ ] **T103** Abrir o resultado do pentest numa página própria · ajustes do relatório · sem revisor · commit 2fa6965 · 30/11
+- [ ] **T104** Mostrar o pentest nas zonas do painel, com o mapa e o que fazer · ajustes do relatório · sem revisor · 30/11
 
 ## A fazer
 

@@ -1,0 +1,248 @@
+.mapa-das-protecoes {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.mapa-das-protecoes__texto {
+  display: grid;
+  gap: 12px;
+}
+
+.mapa-das-protecoes h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.mapa-das-protecoes__explicacao {
+  margin: -6px 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 13px;
+}
+
+.mapa-das-protecoes__manchete {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.mapa-das-protecoes__numero--alerta {
+  color: var(--cor-critico);
+  font-weight: 600;
+}
+
+.mapa-das-protecoes__numero--bom {
+  color: var(--cor-bom);
+  font-weight: 600;
+}
+
+.mapa-das-protecoes__contagem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.mapa-das-protecoes__contagem dt {
+  color: var(--cor-texto-suave);
+  font-size: 11.5px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.mapa-das-protecoes__contagem dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.mapa-das-protecoes__contagem dd span {
+  color: var(--cor-texto-fraco);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.mapa-das-protecoes__contagem .mapa-das-protecoes__total--corrigir {
+  color: var(--cor-critico);
+}
+
+.mapa-das-protecoes__grade {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mapa-das-protecoes__eixo {
+  padding-left: 236px;
+  color: var(--cor-texto-fraco);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+}
+
+.mapa-das-protecoes__linhas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapa-das-protecoes__linha {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.mapa-das-protecoes__protecao {
+  min-width: 0;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: var(--raio-pequeno);
+  background: none;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: right;
+  cursor: pointer;
+}
+
+.mapa-das-protecoes__protecao:hover,
+.mapa-das-protecoes__protecao:focus-visible {
+  background: var(--cor-destaque-suave);
+}
+
+.mapa-das-protecoes__protecao--corrigir {
+  font-weight: 600;
+}
+
+.mapa-das-protecoes__protecao--em_ordem,
+.mapa-das-protecoes__protecao--sem_resposta {
+  color: var(--cor-texto-suave);
+}
+
+.mapa-das-protecoes__celulas {
+  display: grid;
+  gap: 3px;
+}
+
+.mapa-das-protecoes__celula {
+  display: inline-block;
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 6px;
+  border-radius: 2px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.mapa-das-protecoes__celula--falhou {
+  background: var(--cor-critico);
+}
+
+.mapa-das-protecoes__celula--passou {
+  background: var(--cor-bom-suave);
+  box-shadow: inset 0 0 0 1px var(--cor-bom);
+}
+
+.mapa-das-protecoes__celula--nao_verificada {
+  background: var(--cor-superficie-2);
+  box-shadow: inset 0 0 0 1px var(--cor-texto-fraco);
+}
+
+.mapa-das-protecoes__celula--nao_se_aplica {
+  background: var(--cor-grade);
+  transform: scale(.4);
+  border-radius: 50%;
+}
+
+.mapa-das-protecoes__celulas .mapa-das-protecoes__celula--em-foco {
+  box-shadow: 0 0 0 2px var(--cor-destaque);
+}
+
+.mapa-das-protecoes__celulas .mapa-das-protecoes__celula--nao_se_aplica.mapa-das-protecoes__celula--em-foco {
+  transform: scale(.6);
+}
+
+.mapa-das-protecoes__endereco {
+  min-height: 1.5em;
+  margin: 0;
+  padding-left: 236px;
+  color: var(--cor-texto-suave);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.mapa-das-protecoes__endereco code {
+  color: var(--cor-texto);
+}
+
+.mapa-das-protecoes__legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0 0 0 236px;
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  list-style: none;
+}
+
+.mapa-das-protecoes__legenda li {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mapa-das-protecoes__legenda .mapa-das-protecoes__celula {
+  width: 11px;
+  min-width: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-das-protecoes__celula {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .mapa-das-protecoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .mapa-das-protecoes {
+    padding: 16px;
+  }
+
+  .mapa-das-protecoes__linha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .mapa-das-protecoes__protecao {
+    padding: 2px 0;
+    text-align: left;
+  }
+
+  .mapa-das-protecoes__eixo,
+  .mapa-das-protecoes__endereco,
+  .mapa-das-protecoes__legenda {
+    padding-left: 0;
+  }
+
+  .mapa-das-protecoes__linhas {
+    gap: 8px;
+  }
+}

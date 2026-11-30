@@ -41,7 +41,7 @@ Tudo em `frontend/src/`. Cada `.tsx` fica com o seu `.css` ao lado.
 - `conteudo/`: textos fixos da tela (glossário, zonas, passos do tour e do guia, a saída simulada dos comandos do guia em `simulacoesDoGuia.ts`, descrições e grupos do pentest).
 - `moldura/`: o que envolve as zonas (barras do topo, aviso de limitações, cabeçalho da análise e a caixa de cada zona).
 - `zonas/rastreado/`, `zonas/agir/`, `zonas/detalhes/`: os componentes de cada zona do painel, um por pasta.
-- `segurancaAtiva/`: a aba "Segurança ativa" (o resultado do pentest); o agrupamento das validações por categoria fica em `agruparValidacoes.ts`.
+- `segurancaAtiva/`: a aba "Segurança ativa" (o resultado do pentest), nas zonas do painel; o agrupamento das validações por categoria fica em `agruparValidacoes.ts`, o mapa proteção × endereço em `mapaDasProtecoes.ts` e as correções no formato do plano de ação em `acoesDoPentest.ts`, que reaproveita `PlanoDeAcao` e `JanelaDaTarefa`.
 - `janelas/`: o que abre por cima da tela (painel da origem do dado e tour guiado). A janela da tarefa (`JanelaDaTarefa`) fica em `zonas/agir/`, junto do plano de ação.
 - `guia/`: a tela "Como usar".
 - `guia/desenhos/`: os desenhos SVG do guia, um componente por arquivo: `pecas/` (peças usadas pelas ilustrações dos passos e pelas animações dos modos: `Robo`, `Cursor`, `Janela`, `MenuDeLinks` e `MolduraDeTerminal`), `passos/` (um desenho por ilustração de passo) e `modos/` (as miniaturas de cada modo de uso).
