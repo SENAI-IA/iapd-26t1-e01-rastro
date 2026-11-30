@@ -13,6 +13,7 @@ import LegendaDoReplay from "./LegendaDoReplay.tsx";
 import MancheteDoReplay from "./MancheteDoReplay.tsx";
 import RadarDaVisita from "./RadarDaVisita.tsx";
 import Termo from "../../basicos/Termo.tsx";
+import { formatarDuracao } from "../../formatacao/formato.ts";
 import { usarAlturaAteADobra } from "../../hooks/usarAlturaAteADobra.ts";
 import { usarRelogioDoReplay } from "../../hooks/usarRelogioDoReplay.ts";
 import "./ReplayDaVisita.css";
@@ -25,7 +26,7 @@ interface Props {
 
 export default function ReplayDaVisita({ passos, bibliotecas, aoIrParaBiblioteca }: Props) {
   const duracaoDoReplayEmMilissegundos = duracaoDoReplay(passos.length);
-  const relogio = usarRelogioDoReplay(duracaoDoReplayEmMilissegundos);
+  const relogio = usarRelogioDoReplay(duracaoDoReplayEmMilissegundos, "visita");
   const requisicoesTocadas = requisicoesTocadasNoTempo(relogio.tempo, duracaoDoReplayEmMilissegundos, passos.length);
   const [bibliotecaEmDestaque, setBibliotecaEmDestaque] = useState<string | null>(null);
   const chegadas = listarChegadas(passos, bibliotecas);
@@ -54,7 +55,13 @@ export default function ReplayDaVisita({ passos, bibliotecas, aoIrParaBiblioteca
             totalDeArquivos={passos.length}
             falhas={falhasQueChegaram.length}
           />
-          <ControlesDoReplay relogio={relogio} duracaoDoReplay={duracaoDoReplayEmMilissegundos} duracaoDaVisita={duracaoDaVisita(passos)} />
+          <ControlesDoReplay
+            relogio={relogio}
+            duracaoDoReplay={duracaoDoReplayEmMilissegundos}
+            oQue="a visita"
+            rotuloDaLinhaDoTempo="Momento da visita"
+            textoDoTotal={formatarDuracao(duracaoDaVisita(passos) / 1000)}
+          />
           <LegendaDoReplay />
         </div>
         <div

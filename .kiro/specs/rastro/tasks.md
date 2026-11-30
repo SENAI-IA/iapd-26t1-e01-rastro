@@ -931,3 +931,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a aba, verificação manual.
   - Requisito: R25.12
   - Revisão: sem revisor
+
+- [x] **T105 Tocar a conferência no mapa do pentest, como o replay da visita**
+  - Entrega: o mapa proteção × endereço toca como "A visita, de novo": os endereços se preenchem um a um, com a coluna da vez em destaque, o quadrado que faltou saltando, a manchete "Conferindo o endereço N de M…", o endereço da vez embaixo e as contagens "Endereços" e "A corrigir" subindo; botão de tocar, pausar e reiniciar e a linha do tempo do replay. O relógio do replay passa a lembrar cada replay pelo nome, e os controles recebem o texto de fora.
+  - Aceite: toca sozinho só na primeira vez que a aba abre; ao voltar, abre no fim; com `prefers-reduced-motion`, abre no fim e sem salto; o replay da visita continua igual. *(verificação manual na tela)*
+  - Arquivos: `frontend/src/segurancaAtiva/MapaDasProtecoes.*`, `frontend/src/segurancaAtiva/mapaDasProtecoes.ts`, `frontend/src/hooks/usarRelogioDoReplay.ts`, `frontend/src/zonas/rastreado/ControlesDoReplay.tsx`, `frontend/src/zonas/rastreado/ReplayDaVisita.tsx`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`
+  - Teste: a animação, verificação manual.
+  - Requisito: R25.12, R22.9
+  - Revisão: sem revisor

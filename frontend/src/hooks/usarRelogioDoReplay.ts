@@ -9,20 +9,22 @@ export interface RelogioDoReplay {
   irPara: (tempo: number) => void;
 }
 
-let replayJaTocou = false;
+export type NomeDoReplay = "visita" | "conferencia";
 
-function comecaParado(): boolean {
-  return replayJaTocou || prefereMenosMovimento();
+const replaysQueJaTocaram = new Set<NomeDoReplay>();
+
+function comecaParado(nome: NomeDoReplay): boolean {
+  return replaysQueJaTocaram.has(nome) || prefereMenosMovimento();
 }
 
-export function usarRelogioDoReplay(duracao: number): RelogioDoReplay {
-  const [tempo, setTempo] = useState(() => (comecaParado() ? duracao : 0));
-  const [tocando, setTocando] = useState(() => !comecaParado());
+export function usarRelogioDoReplay(duracao: number, nome: NomeDoReplay): RelogioDoReplay {
+  const [tempo, setTempo] = useState(() => (comecaParado(nome) ? duracao : 0));
+  const [tocando, setTocando] = useState(() => !comecaParado(nome));
   const quadroAnterior = useRef<number | null>(null);
 
   useEffect(() => {
-    replayJaTocou = true;
-  }, []);
+    replaysQueJaTocaram.add(nome);
+  }, [nome]);
 
   useEffect(() => {
     if (!tocando) {

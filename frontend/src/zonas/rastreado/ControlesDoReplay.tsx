@@ -1,11 +1,12 @@
 import Icone, { type NomeDoIcone } from "../../basicos/Icone.tsx";
 import type { RelogioDoReplay } from "../../hooks/usarRelogioDoReplay.ts";
-import { formatarDuracao } from "../../formatacao/formato.ts";
 
 interface Props {
   relogio: RelogioDoReplay;
   duracaoDoReplay: number;
-  duracaoDaVisita: number;
+  oQue: string;
+  rotuloDaLinhaDoTempo: string;
+  textoDoTotal: string;
 }
 
 function iconeDoBotao(tocando: boolean, terminou: boolean): NomeDoIcone {
@@ -15,14 +16,14 @@ function iconeDoBotao(tocando: boolean, terminou: boolean): NomeDoIcone {
   return terminou ? "reiniciar" : "tocar";
 }
 
-function rotuloDoBotao(tocando: boolean, terminou: boolean): string {
+function rotuloDoBotao(tocando: boolean, terminou: boolean, oQue: string): string {
   if (tocando) {
-    return "Pausar a visita";
+    return `Pausar ${oQue}`;
   }
-  return terminou ? "Reiniciar a visita" : "Tocar a visita";
+  return terminou ? `Reiniciar ${oQue}` : `Tocar ${oQue}`;
 }
 
-export default function ControlesDoReplay({ relogio, duracaoDoReplay, duracaoDaVisita }: Props) {
+export default function ControlesDoReplay({ relogio, duracaoDoReplay, oQue, rotuloDaLinhaDoTempo, textoDoTotal }: Props) {
   const terminou = relogio.tempo >= duracaoDoReplay;
   return (
     <div className="replay__controles">
@@ -30,7 +31,7 @@ export default function ControlesDoReplay({ relogio, duracaoDoReplay, duracaoDaV
         type="button"
         className="replay__tocar"
         onClick={relogio.tocando ? relogio.pausar : relogio.tocar}
-        aria-label={rotuloDoBotao(relogio.tocando, terminou)}
+        aria-label={rotuloDoBotao(relogio.tocando, terminou, oQue)}
       >
         <Icone nome={iconeDoBotao(relogio.tocando, terminou)} tamanho={14} />
       </button>
@@ -42,9 +43,9 @@ export default function ControlesDoReplay({ relogio, duracaoDoReplay, duracaoDaV
         step={10}
         value={relogio.tempo}
         onChange={(evento) => relogio.irPara(Number(evento.target.value))}
-        aria-label="Momento da visita"
+        aria-label={rotuloDaLinhaDoTempo}
       />
-      <span className="replay__total">{formatarDuracao(duracaoDaVisita / 1000)}</span>
+      <span className="replay__total">{textoDoTotal}</span>
     </div>
   );
 }

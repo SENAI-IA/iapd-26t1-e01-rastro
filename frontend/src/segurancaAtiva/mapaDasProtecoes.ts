@@ -59,3 +59,18 @@ export function faltaEmTodos(linha: LinhaDoMapa): boolean {
 export function idDaProtecao(grupo: ValidacaoAgrupada): string {
   return `protecao-${grupo.categoria}`;
 }
+
+const MILISSEGUNDOS_POR_ENDERECO = 180;
+const PAUSA_NO_FIM_EM_MILISSEGUNDOS = 400;
+
+export function duracaoDaConferencia(enderecos: number): number {
+  return enderecos * MILISSEGUNDOS_POR_ENDERECO + PAUSA_NO_FIM_EM_MILISSEGUNDOS;
+}
+
+export function enderecosConferidosNoTempo(tempo: number, enderecos: number): number {
+  return Math.min(enderecos, Math.floor(tempo / MILISSEGUNDOS_POR_ENDERECO));
+}
+
+export function linhasQueFaltaramAte(linhas: LinhaDoMapa[], conferidos: number): number {
+  return linhas.filter((linha) => linha.celulas.slice(0, conferidos).includes("falhou")).length;
+}
