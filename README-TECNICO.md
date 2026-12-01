@@ -56,7 +56,7 @@ Não há CI: a verificação roda na máquina local, no Linux e no Windows, ante
 |---|---|---|
 | Estilo, erros comuns e complexidade | `ruff check` | `All checks passed!` |
 | Tipos | `mypy rastro` | `Success` |
-| Testes e cobertura | `pytest --cov=rastro --cov-report=term` | termina sem falhas (1056 testes em 26/11/2026) |
+| Testes e cobertura | `pytest --cov=rastro --cov-report=term` | termina sem falhas (1098 testes em 01/12/2026) |
 
 - Os testes não acessam a rede.
 - O resultado de cada sistema fica em `docs/cobertura/`, um arquivo por sistema ([`linux.md`](docs/cobertura/linux.md)), com data, commit, versões e a saída dos três comandos.

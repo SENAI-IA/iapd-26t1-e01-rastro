@@ -15,9 +15,11 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em andamento
 
-- [ ] **T46** Medir com e sem IA · fase 4 · 04–08/12 · revisão @luiz.pagliari · parcial 09/11 · commit 08ed731 · pendente: tempo de triagem manual (medir com uma pessoa) · Codex fora da medição (chave de API removida, sem outra no grupo)
+- [ ] **T46** Medir com e sem IA · fase 4 · 04–08/12 · revisão @luiz.pagliari · parcial 09/11 · commit 08ed731 · medição dos três HARs publicada · pendente: tempo de triagem manual · Codex fora da medição (sem credencial válida)
 
 ## Em revisão
+
+- [ ] **T48** Preparar a versão final · fase 4 · 04–08/12 · revisão @luiz.pagliari · PRD gerado e verificação local concluída · aguardando revisão
 
 - [ ] **T01** Validar o GitHub Advisory e o EPSS · fase 0 · revisão @cristiano.albino · commit eb266c5 · 06/11
 - [ ] **T02** Validar as CLIs de IA sem interação · fase 0 · revisão @luiz.pagliari · commit fb86486 · 06/11 · Windows pendente: fica para a T42
@@ -150,9 +152,8 @@ _(vazio)_
 
 ### Fase 4. Entregar
 
-- [ ] **T42** Instalar do zero no Windows e no Linux · fase 4 · 04–08/12 · revisão @ali.santos
-- [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca
-- [ ] **T48** Preparar a versão final · fase 4 · 04–08/12 · revisão @luiz.pagliari
+- [ ] **T42** Instalar do zero no Windows e no Linux · fase 4 · 04–08/12 · revisão @ali.santos · bloqueada: verificação manual no Windows não realizada; Linux verificado
+- [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · bloqueada: vídeo do YouTube privado, apesar do link existir no README
 
 ### Extensão: OSV e NVD (só se houver tempo, até 02/12)
 

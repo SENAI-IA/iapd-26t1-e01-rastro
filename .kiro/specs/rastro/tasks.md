@@ -72,7 +72,7 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 - [x] **T01 Validar o GitHub Advisory e o EPSS**
   - Entrega: registro do spike com limite sem token, formato de `epss` e `cvss_severities` e taxa de EPSS vazio em 20 pacotes.
   - Aceite: as perguntas da seção 17 do design sobre a fonte estão respondidas; o design e os critérios [spike] de R04 e R05 estão ajustados.
-  - Arquivos: `docs/spike/github-advisory.md`, `design.md`, `requirements.md`
+  - Arquivos: `docs/historico/spike/github-advisory.md`, `design.md`, `requirements.md`
   - Teste: não se aplica (exploração).
   - Requisito: R04.1, R04.4, R05.3
   - Revisão: @cristiano.albino
@@ -80,7 +80,7 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 - [x] **T02 Validar as CLIs de IA sem interação**
   - Entrega: comando, formato da resposta e tokens de Kiro, Claude e Codex, com o prompt pela entrada padrão, no Linux. O Windows é conferido na T42, com a lista do spike.
   - Aceite: a tabela de provedores do design está preenchida, com o que funciona e o que não funciona no Linux e o que falta conferir no Windows.
-  - Arquivos: `docs/spike/clis-de-ia.md`, `design.md`
+  - Arquivos: `docs/historico/spike/clis-de-ia.md`, `design.md`
   - Teste: não se aplica (exploração).
   - Requisito: R14.4, R18.1
   - Revisão: @luiz.pagliari
@@ -88,14 +88,14 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 - [x] **T03 Validar o HAR real e o bundle do Juice Shop**
   - Entrega: HAR exportado do Chrome (completo e sanitized) e prova de identificação de um bundle pela IA, à mão.
   - Aceite: está registrado se o HAR traz o conteúdo dos scripts, o que o sanitized remove, o tamanho dos bundles, se a IA acerta nome e versão e qual critério da trava 5 (trecho × código publicado no npm) acerta sem deixar passar invenção.
-  - Arquivos: `docs/spike/har-e-bundles.md`, `design.md`
+  - Arquivos: `docs/historico/spike/har-e-bundles.md`, `design.md`
   - Teste: não se aplica (exploração).
   - Requisito: R01.1, R03.1, R06.7, R21.5
   - Revisão: @ali.santos
 
 - [x] **T04 Montar a avaliação**
   - Entrega: HARs das aplicações-alvo e o gabarito com as bibliotecas e versões reais de cada uma.
-  - Aceite: pelo menos dois alvos com bibliotecas vulneráveis reais, além do Juice Shop (o front-end dele não tem falha conhecida, spike T03); o gabarito diz quais estão em bundle; o HAR sanitized e o completo exportados do Chrome conferidos pela lista "A conferir no Chrome" de `docs/spike/har-e-bundles.md`.
+  - Aceite: pelo menos dois alvos com bibliotecas vulneráveis reais, além do Juice Shop (o front-end dele não tem falha conhecida, spike T03); o gabarito diz quais estão em bundle; o HAR sanitized e o completo exportados do Chrome conferidos pela lista "A conferir no Chrome" de `docs/historico/spike/har-e-bundles.md`.
   - Arquivos: `avaliacao/README.md`, `avaliacao/gabarito.json`, `avaliacao/*.har` (só HAR sanitized no repo)
   - Teste: não se aplica.
   - Requisito: métricas do PRD
@@ -447,11 +447,12 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 
 - [ ] **T42 Instalar do zero no Windows e no Linux**
   - Entrega: instalação conferida numa máquina limpa de cada sistema, só com Python e a CLI de IA já instalada.
-  - Aceite: seguindo só o README, gera o relatório com IA e com `--sem-ia`, sem Node e sem instalar nada global; o comando `rastro` criado com `py -m rastro instalar` (T57) roda de outra pasta e o `rastro desinstalar` o remove; no Windows, a lista "A conferir no Windows" de `docs/spike/clis-de-ia.md` está conferida e a coluna Windows da tabela de provedores do design, preenchida.
-  - Arquivos: `README.md` (ajustes que aparecerem), `docs/spike/clis-de-ia.md`, `design.md`
+  - Aceite: seguindo só o README, gera o relatório com IA e com `--sem-ia`, sem Node e sem instalar nada global; o comando `rastro` criado com `py -m rastro instalar` (T57) roda de outra pasta e o `rastro desinstalar` o remove; no Windows, a lista "A conferir no Windows" de `docs/historico/spike/clis-de-ia.md` está conferida e a coluna Windows da tabela de provedores do design, preenchida.
+  - Arquivos: `README.md` (ajustes que aparecerem), `docs/historico/spike/clis-de-ia.md`, `design.md`
   - Teste: verificação manual.
   - Requisito: R14.4, R17.2, R18.1, R20.1–R20.3
   - Revisão: @ali.santos
+  - Pendente: a verificação manual no Windows não foi realizada; o aceite exige os dois sistemas.
 
 - [x] **T43 Escrever o README de uso**
   - Entrega: instalação, uso e roteiro de verificação manual, com comandos Windows e Linux lado a lado e prints; seção "Desenvolvido com IA".
@@ -480,10 +481,11 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 - [ ] **T46 Medir com e sem IA**
   - Entrega: tempo de triagem manual × Rastro, bibliotecas e falhas com e sem IA, tokens e tempo por provedor.
   - Aceite: números reais no README e no pitch, no lugar dos ilustrativos; **nenhuma biblioteca confirmada fora do gabarito** (falso positivo confirmado = 0) e quantas sugestões da IA cada trava barrou.
-  - Arquivos: `avaliacao/resultados.md`, `README.md`, `docs/pitch-inicial.pdf`
+  - Arquivos: `avaliacao/resultados.md`, `README.md`, `docs/historico/pitch-inicial.pdf`
   - Teste: não se aplica.
   - Requisito: métricas do PRD
   - Revisão: @luiz.pagliari
+  - Pendente: a medição dos três HARs está publicada, mas falta o tempo de triagem manual; o Codex também ficou fora da medição por falta de credencial válida.
 
 - [ ] **T47 Gravar a apresentação e o demo**
   - Entrega: apresentação de slides narrada e demo do HAR exportado ao relatório e à task aberta.
@@ -492,14 +494,16 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
   - Teste: não se aplica.
   - Requisito: entregável do curso
   - Revisão: @halan.bacca
+  - Pendente: o link da gravação existe no README, mas o vídeo está privado no YouTube; o aceite não foi comprovado para acesso anônimo.
 
-- [ ] **T48 Preparar a versão final**
+- [x] **T48 Preparar a versão final**
   - Entrega: PRD final em `docs/prd.pdf`, com o pitch já em `docs/` e o logo em `frontend/src/assets/`; a spec, o steering e o README citam só esses arquivos.
   - Aceite: código, spec, steering e README só citam arquivos que estão no repositório; build, `ruff`, `mypy` e `pytest` passam.
   - Arquivos: `docs/prd.pdf`, `frontend/src/assets/*`, `.kiro/steering/*`, `.kiro/specs/rastro/*`, `README.md`
-  - Teste: verificação local completa.
+  - Teste: `npm run build`, `ruff check`, `mypy rastro` e `pytest --cov=rastro --cov-report=term`.
   - Requisito: R20.5
   - Revisão: @luiz.pagliari
+  - Conclusão: `docs/prd.pdf` foi gerado; os caminhos históricos da spec foram corrigidos; a verificação local passa.
 
 ## Extensão: OSV e NVD (só se houver tempo)
 
@@ -536,9 +540,9 @@ O auditor grava o HAR pelo próprio Rastro, sem DevTools: abre um navegador, nav
 Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher quem revisa.
 
 - [x] **T58 Registrar os spikes da gravação com Playwright**
-  - Entrega: `docs/spike/gravacao-com-playwright.md` com o que os dois spikes de 13/11 mostraram.
+  - Entrega: `docs/historico/spike/gravacao-com-playwright.md` com o que os dois spikes de 13/11 mostraram.
   - Aceite: o documento traz como foi feito, os números contra o gabarito (Juice Shop, WebGoat, Drupal), o formato do HAR do Playwright (`mode: "minimal"`, sem `log.pages`, cookies só nos cabeçalhos), o tamanho do download, o Ctrl+C que perdia o HAR e o que fica para conferir no Windows.
-  - Arquivos: `docs/spike/gravacao-com-playwright.md`
+  - Arquivos: `docs/historico/spike/gravacao-com-playwright.md`
   - Teste: não se aplica.
   - Requisito: base para R24
   - Revisão: a definir
@@ -555,7 +559,7 @@ Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher
 - [x] **T60 Gravar a visita à mão com `rastro gravar`**
   - Entrega: o comando `rastro gravar <url>` abre o Chrome (ou o Edge) pelo Playwright, espera a pessoa fechar a janela, grava o HAR numa pasta nova e roda a análise com as mesmas opções do `analisar`.
   - Aceite: sem o Playwright, sai com 1 e diz o comando de instalação; sem Chrome nem Edge, diz o que instalar; nunca instala nada; o HAR vai para `~/Rastro/gravacoes/<site>/<AAAA-MM-DD_HH-MM-SS>/visita.har`, sem sobrescrever; o import do Playwright só acontece nesse comando.
-  - Arquivos: `rastro/captura/` (`sessao.py`, `pasta.py`, `playwright.py`), `rastro/cli.py`, `tests/captura/`, `tests/test_cli.py`, `pyproject.toml`, `requirements-dev.txt`, `docs/spike/gravacao-com-playwright.md`
+  - Arquivos: `rastro/captura/` (`sessao.py`, `pasta.py`, `playwright.py`), `rastro/cli.py`, `tests/captura/`, `tests/test_cli.py`, `pyproject.toml`, `requirements-dev.txt`, `docs/historico/spike/gravacao-com-playwright.md`
   - Teste: `test_r24_*`, com o Playwright trocado por dublê. A abertura real do navegador e o Ctrl+C foram conferidos à mão no Linux (Juice Shop); fechar a janela e o Windows ficam para a T42.
   - Requisito: R24.1–R24.7, R16.1, R17.1, R20.2
   - Revisão: a definir
