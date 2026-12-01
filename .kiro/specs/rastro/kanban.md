@@ -128,6 +128,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T110** Publicar no GitHub Pages a página inicial, a apresentação, a arquitetura, a cobertura e relatórios de exemplo · ajustes do relatório · sem revisor · commit bd17b05 · 30/11
 - [ ] **T111** Publicar no GitHub Pages os slides da apresentação final · ajustes do relatório · sem revisor · commit 36642f7 · 30/11
 - [ ] **T112** Trocar os slides pela versão final da apresentação · ajustes do relatório · sem revisor · commit e9de4ef · 01/12
+- [ ] **T113** Publicar o link do vídeo da apresentação no README e no Pages · ajustes do relatório · sem revisor · 01/12
 
 ## A fazer
 

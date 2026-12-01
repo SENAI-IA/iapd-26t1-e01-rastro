@@ -995,3 +995,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor
+
+- [x] **T113 Publicar o link do vídeo da apresentação no README e no Pages**
+  - Entrega: o vídeo da apresentação no YouTube (https://www.youtube.com/watch?v=VC6OCWtWOAk) ganha um link no README, logo abaixo da imagem do relatório, e um cartão "Vídeo" na página inicial do Pages.
+  - Aceite: o link do README e o cartão "Vídeo" no Pages abrem o vídeo no YouTube. *(verificação manual no navegador)*
+  - Arquivos: `README.md`, `docs/index.html`
+  - Teste: a página, verificação manual.
+  - Requisito: entregável do curso
+  - Revisão: sem revisor

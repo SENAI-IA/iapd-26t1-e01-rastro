@@ -8,6 +8,8 @@ A análise não acessa o site: só lê a gravação. Testar as proteções do si
 
 ![Relatório do WebGoat no Rastro](docs/prints/01-relatorio-claro.png)
 
+**Vídeo:** [o Rastro do pitch à entrega e em uso num site real](https://www.youtube.com/watch?v=VC6OCWtWOAk) (YouTube).
+
 O mesmo passo a passo, com figuras, abre no navegador com `rastro como-usar`.
 
 ## Antes de começar
