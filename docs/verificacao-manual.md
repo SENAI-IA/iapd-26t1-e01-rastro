@@ -4,7 +4,7 @@ Os critérios marcados *(verificação manual)* na [spec](../.kiro/specs/rastro/
 
 Gere um relatório com IA e um com `--sem-ia` do mesmo HAR (`avaliacao/webgoat.har`) e siga a tabela. Os comandos usam `python3 -m rastro`; com o comando instalado, `rastro`; no Windows, `py -m rastro`.
 
-"Conferido em" é a data no Linux: visto na tela, no Chromium, nos [prints](prints/) ou numa conferência automatizada com o Playwright. No Windows, nada foi conferido ainda (lista abaixo).
+"Conferido em" é a data no Linux: visto na tela, no Chromium, nos [prints](prints/) ou numa conferência automatizada com o Playwright. A instalação e os comandos da T42 foram conferidos no Windows em 01/12/2026.
 
 ## Roteiro
 
@@ -34,13 +34,17 @@ Gere um relatório com IA e um com `--sem-ia` do mesmo HAR (`avaliacao/webgoat.h
 | 22 | Jeitos de gravar no guia | `como-usar`, trocando entre "Gravo no navegador", "O Rastro grava" e "O robô navega" | Cada jeito mostra sua tirinha animada, só os seus passos (8, 5 e 6), o que precisa antes, os problemas e os dados; trocar zera o progresso; com "reduzir movimento", tudo parado; no celular, as opções empilham | R24.17 | 13/11 (Chrome, 1280 e 390 px, claro e escuro) |
 | 23 | Andamento no terminal | Uma análise e um `rastro gravar <url>` num terminal; depois a análise com `> saida.txt` | No terminal: etapa girando, tempo correndo, itens contando ("2 de 5") e `ok` por etapa; no `gravar`, o que a pessoa precisa fazer sai em negrito amarelo. No arquivo: só `[n/total] etapa`, sem códigos de controle | R13.10, R24.18, R24.19 | 13/11 (pseudo-terminal de 100 colunas) |
 
-## Pendências do Windows (T42)
+## Conferência do Windows (T42)
 
-Todos os passos do roteiro estão a conferir no Windows, e também:
+A instalação e os comandos de uso geral foram executados no Windows pelo grupo em 01/12/2026. Foram conferidos:
 
-- Os comandos do Windows nos dois READMEs: `py`, `$env:RASTRO_IA`, `Invoke-Item`, a ativação do `.venv` e o build do frontend.
-- Se o `kiro-cli` existe para Windows e se `claude` e `codex` são achados (`.exe` ou `.cmd`). Lista completa em [`clis-de-ia.md`](historico/spike/clis-de-ia.md), "A conferir no Windows".
-- Se os acentos chegam certos no terminal e no relatório, inclusive com a pasta do projeto num caminho com acento.
-- Se o `py -m rastro instalar` põe o `rastro` no PATH do usuário, se ele roda de outra pasta num terminal novo e se o `rastro desinstalar` apaga o próprio `rastro.cmd` sem erro do cmd (passo 18).
-- A pasta padrão `C:\Users\<nome>\Rastro\relatorios` e o nome da pasta do site com `_` no lugar de `:` (ex.: `127.0.0.1_8080`).
-- O `rastro gravar`: se o Playwright acha o Chrome ou o Edge pelo `channel`, se fechar a janela e o Ctrl+C (PowerShell e `cmd`) gravam o HAR e se o `pip install --user playwright` funciona sem administrador. Ver [`gravacao-com-playwright.md`](historico/spike/gravacao-com-playwright.md), "A conferir no Windows".
+- instalação pelo README com `py -m rastro instalar`;
+- execução de `rastro --help` e `rastro como-usar` fora da pasta do projeto;
+- análise com IA e com `--sem-ia`;
+- `rastro desinstalar`;
+- localização das CLIs de IA, entrada do prompt, saída JSON/texto e acentos no terminal;
+- abertura do relatório HTML local no navegador.
+
+As imagens da execução foram apresentadas pelo grupo. O cartão T42 foi movido para **Em revisão**, aguardando a conferência do revisor @ali.santos.
+
+A validação específica da gravação real pelo Playwright continua registrada separadamente nos passos 19, 20 e 22, como parte da extensão R24.

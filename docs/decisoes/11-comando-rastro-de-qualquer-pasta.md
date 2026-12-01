@@ -14,7 +14,7 @@ A primeira versão desta decisão usava o pipx: quatro comandos (instalar o pipx
 
 - A pessoa cria o comando `rastro` com o próprio Rastro, **uma vez, na raiz do projeto**, e remove quando quiser:
 
-  | | Linux | Windows (PowerShell) — a conferir (T42) |
+  | | Linux | Windows (PowerShell) |
   |---|---|---|
   | Criar o comando | `python3 -m rastro instalar` | `py -m rastro instalar` |
   | Conferir, num terminal novo e em outra pasta | `rastro --help` | `rastro --help` |
@@ -38,7 +38,7 @@ A primeira versão desta decisão usava o pipx: quatro comandos (instalar o pipx
 - Um `rastro` sem a marca (do pipx, por exemplo) não é sobrescrito nem apagado: os dois comandos param com código 1 e dizem o que fazer.
 - Sem pip, sem internet e sem dependência em produção. Como o atalho aponta para a pasta do projeto, um `git pull` já vale, sem reinstalar.
 - O `pyproject.toml` continua com o `[build-system]`, o `[project.scripts]` (`rastro = "rastro.cli:principal"`) e os arquivos de dados do pacote (`modelo.html` e prompts). Quem preferir pode usar `pipx install .`; não é o caminho do README de usuário.
-- Teste: `tests/instalacao/` instala e desinstala numa pasta de usuário falsa (`tmp_path`), sem tocar na máquina de quem roda, roda o atalho gravado de outra pasta e confere que um `rastro` de outro não é tocado. O registro do Windows fica para a verificação manual (T42). O `tests/test_instalacao.py` continua montando o pacote (wheel) sem rede para o caminho do pipx.
+- Teste: `tests/instalacao/` instala e desinstala numa pasta de usuário falsa (`tmp_path`), sem tocar na máquina de quem roda, roda o atalho gravado de outra pasta e confere que um `rastro` de outro não é tocado. O registro do Windows foi conferido manualmente na T42. O `tests/test_instalacao.py` continua montando o pacote (wheel) sem rede para o caminho do pipx.
 
 ## Alternativas consideradas
 

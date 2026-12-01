@@ -445,14 +445,14 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 
 ## Fase 4. Entregar
 
-- [ ] **T42 Instalar do zero no Windows e no Linux**
+- [x] **T42 Instalar do zero no Windows e no Linux**
   - Entrega: instalação conferida numa máquina limpa de cada sistema, só com Python e a CLI de IA já instalada.
   - Aceite: seguindo só o README, gera o relatório com IA e com `--sem-ia`, sem Node e sem instalar nada global; o comando `rastro` criado com `py -m rastro instalar` (T57) roda de outra pasta e o `rastro desinstalar` o remove; no Windows, a lista "A conferir no Windows" de `docs/historico/spike/clis-de-ia.md` está conferida e a coluna Windows da tabela de provedores do design, preenchida.
   - Arquivos: `README.md` (ajustes que aparecerem), `docs/historico/spike/clis-de-ia.md`, `design.md`
   - Teste: verificação manual.
   - Requisito: R14.4, R17.2, R18.1, R20.1–R20.3
   - Revisão: @ali.santos
-  - Pendente: a verificação manual no Windows não foi realizada; o aceite exige os dois sistemas.
+  - Conclusão: instalação, `rastro --help`, `rastro como-usar`, análises com e sem IA, desinstalação e CLIs foram conferidos no Windows pelo grupo; evidências visuais foram enviadas na conversa.
 
 - [x] **T43 Escrever o README de uso**
   - Entrega: instalação, uso e roteiro de verificação manual, com comandos Windows e Linux lado a lado e prints; seção "Desenvolvido com IA".

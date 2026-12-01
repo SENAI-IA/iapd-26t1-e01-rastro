@@ -41,7 +41,7 @@ Precisa de Python 3.10 ou mais novo e Git. Nada é instalado fora da pasta do pr
 | 4. Ativar o `.venv` | `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` |
 | 5. Instalar as ferramentas (uma vez) | `pip install -r requirements-dev.txt` | `pip install -r requirements-dev.txt` |
 
-- Os comandos do Windows ainda não foram conferidos do zero (T42); as pendências estão na [verificação manual](docs/verificacao-manual.md#pendências-do-windows-t42).
+- A instalação e os comandos do Windows foram conferidos na T42; o roteiro da [verificação manual](docs/verificacao-manual.md#conferência-do-windows-t42) registra os passos.
 - Se o PowerShell recusar a ativação, libere só para a janela aberta: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 - O `requirements-dev.txt` traz o Playwright, que só o `rastro gravar` usa (decisão 12). Os testes usam dublê; para gravar de verdade, basta o Chrome ou o Edge da máquina.
 - O `requirements-dev.txt` também fixa o setuptools: o `tests/test_instalacao.py` monta o pacote sem rede, e o setuptools do Ubuntu 22.04 é antigo demais para o `pyproject.toml`.

@@ -19,6 +19,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em revisão
 
+- [ ] **T42** Instalar do zero no Windows e no Linux · fase 4 · 04–08/12 · revisão @ali.santos · Windows verificado pelo grupo; análises, instalação e desinstalação conferidas · aguardando revisão
 - [ ] **T48** Preparar a versão final · fase 4 · 04–08/12 · revisão @luiz.pagliari · PRD gerado e verificação local concluída · aguardando revisão
 
 - [ ] **T01** Validar o GitHub Advisory e o EPSS · fase 0 · revisão @cristiano.albino · commit eb266c5 · 06/11
@@ -152,7 +153,6 @@ _(vazio)_
 
 ### Fase 4. Entregar
 
-- [ ] **T42** Instalar do zero no Windows e no Linux · fase 4 · 04–08/12 · revisão @ali.santos · bloqueada: verificação manual no Windows não realizada; Linux verificado
 - [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · bloqueada: vídeo do YouTube privado, apesar do link existir no README
 
 ### Extensão: OSV e NVD (só se houver tempo, até 02/12)

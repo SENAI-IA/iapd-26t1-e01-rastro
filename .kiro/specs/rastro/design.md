@@ -383,13 +383,13 @@ class ClienteDeIA:                        # ia/cliente.py
 
 ### Provedores
 
-Conferido no Linux no spike T02 (`docs/historico/spike/clis-de-ia.md`). O Windows é conferido na T42.
+Conferido no Linux no spike T02 (`docs/historico/spike/clis-de-ia.md`) e no Windows na T42.
 
-| Provedor | Comando (prompt pela entrada padrão) | Texto da resposta | Consumo |
-|---|---|---|---|
-| Claude | `claude -p --output-format json --tools ""` | campo `result` do JSON | soma de `input_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens` e `output_tokens` do `usage` |
-| Codex | `codex exec --skip-git-repo-check --sandbox read-only --disable shell_tool --disable unified_exec --ephemeral --json -` | `text` do último evento `item.completed` do tipo `agent_message` | `input_tokens` + `output_tokens` do último `turn.completed` (`cached_input_tokens` e `reasoning_output_tokens` já estão dentro) |
-| Kiro | `kiro-cli chat --no-interactive --trust-tools= --output-format stream-json` | `finalText` do evento `runFinished`, sem os espaços em volta; se vier cortado (`finalTextTruncated`), os pedaços `agent_message_chunk` juntos. `status` diferente de `success` é falha | não informa tokens; créditos: soma dos `meteringUsage` com `unit` `credit` dos eventos `metadata` (R11.4) |
+| Provedor | Comando (prompt pela entrada padrão) | Texto da resposta | Consumo | Windows (T42) |
+|---|---|---|---|---|
+| Claude | `claude -p --output-format json --tools ""` | campo `result` do JSON | soma de `input_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens` e `output_tokens` do `usage` | CLI encontrada; prompt por stdin; JSON e UTF-8 conferidos; código 0 |
+| Codex | `codex exec --skip-git-repo-check --sandbox read-only --disable shell_tool --disable unified_exec --ephemeral --json -` | `text` do último evento `item.completed` do tipo `agent_message` | `input_tokens` + `output_tokens` do último `turn.completed` (`cached_input_tokens` e `reasoning_output_tokens` já estão dentro) | CLI encontrada; prompt por stdin; JSON e UTF-8 conferidos; código 0 |
+| Kiro | `kiro-cli chat --no-interactive --trust-tools= --output-format stream-json` | `finalText` do evento `runFinished`, sem os espaços em volta; se vier cortado (`finalTextTruncated`), os pedaços `agent_message_chunk` juntos. `status` diferente de `success` é falha | não informa tokens; créditos: soma dos `meteringUsage` com `unit` `credit` dos eventos `metadata` (R11.4) | CLI encontrada; prompt por stdin; saída e UTF-8 conferidos; código 0 |
 
 - A CLI roda por `ia/provedores/execucao_da_cli.py`: `subprocess.run(..., input=prompt, capture_output=True, encoding="utf-8", timeout=120)`, com o caminho que `localizar_cli` achou. A soma dos tokens fica em `ia/provedores/contagem_de_tokens.py`; faltou campo ou valor não inteiro, fica `None` (soma parcial seria estimativa, R11.2).
 - As opções desligam ferramentas e gravação: a IA só responde, sem ler, rodar ou gravar nada na máquina. Sem `--bare` no Claude: ele exige `ANTHROPIC_API_KEY`, e o Rastro não usa chave.
@@ -597,7 +597,7 @@ O porquê de cada escolha (fórmula da nota, fontes, papel da IA, travas, gravar
 
 ## 17. Perguntas do spike
 
-Todas as perguntas abertas antes da construção (limite e formato do GitHub Advisory, EPSS vazio, conteúdo dos scripts no HAR, bundles, CLIs de IA, critério da trava 5, gravação com o Playwright) foram respondidas nos spikes, guardados em [`docs/historico/spike/`](../../../docs/historico/spike/). Continuam pendentes o Windows (T42) e a comparação do HAR sanitized com o completo exportados do Chrome ([`avaliacao/README.md`](../../../avaliacao/README.md#pendente-exportação-manual-no-chrome)).
+Todas as perguntas abertas antes da construção (limite e formato do GitHub Advisory, EPSS vazio, conteúdo dos scripts no HAR, bundles, CLIs de IA, critério da trava 5, gravação com o Playwright) foram respondidas nos spikes, guardados em [`docs/historico/spike/`](../../../docs/historico/spike/). A conferência do Windows foi concluída na T42; continua pendente a comparação do HAR sanitized com o completo exportados do Chrome ([`avaliacao/README.md`](../../../avaliacao/README.md#pendente-exportação-manual-no-chrome)).
 
 ## 18. Gravar a visita (R24)
 

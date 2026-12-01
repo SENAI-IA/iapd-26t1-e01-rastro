@@ -31,7 +31,7 @@ Só na primeira vez. Depois disso, é só digitar `rastro` no terminal, em qualq
 | Sistema | Como instalar |
 |---|---|
 | Linux | Rode o comando abaixo. Ele baixa o Rastro para `~/.local/share/rastro` e cria o comando `rastro`, sem Git e sem `sudo`. |
-| Windows | Baixe o ZIP do repositório (botão **Code** → **Download ZIP**), extraia e rode o comando abaixo dentro da pasta. A instalação do zero no Windows ainda está em conferência. |
+| Windows | Baixe o ZIP do repositório (botão **Code** → **Download ZIP**), extraia e rode o comando abaixo dentro da pasta. A instalação do zero no Windows foi conferida na T42. |
 
 Linux:
 

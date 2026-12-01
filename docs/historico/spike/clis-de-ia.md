@@ -1,10 +1,10 @@
 # Spike: CLIs de IA sem interação (T02)
 
-> **Registro histórico** de 06/11/2026 (Windows completado em 09/11/2026), mantido como foi escrito. Nomes de arquivo e de função podem ter mudado depois: a estrutura atual está em `.kiro/steering/structure.md`.
+> **Registro histórico** de 06/11/2026, com complemento da conferência do Windows em 01/12/2026, mantido como foi escrito. Nomes de arquivo e de função podem ter mudado depois: a estrutura atual está em `.kiro/steering/structure.md`.
 
-Exploração de 06/11/2026 para preencher a tabela de provedores da seção 11 do design. Afeta R14.4 e R18.1.
+Exploração de 06/11/2026 para preencher a tabela de provedores da seção 11 do design. O complemento da T42 conferiu a instalação e as três CLIs no Windows. Afeta R14.4 e R18.1.
 
-**Só o Linux foi conferido.** O Windows fica para a T42 (instalação do zero), com um colega que use Windows. A seção "A conferir no Windows" lista o que olhar.
+**O spike original foi conferido só no Linux. A conferência do Windows foi registrada no complemento da T42 abaixo.**
 
 ## Como foi feito
 
@@ -99,9 +99,15 @@ Cada CLI manda o próprio prompt de sistema junto com o nosso. Por isso a entrad
 - Falha: código de saída diferente de zero, tempo limite estourado ou, no Claude, `is_error: true`. No Codex, falta do `agent_message` também conta como falha.
 - Nenhuma das três precisou de terminal (TTY), nem perguntou nada.
 
-## A conferir no Windows (na T42)
+## Complemento: conferência no Windows (T42)
 
-- `shutil.which("claude")`, `which("codex")` e `which("kiro-cli")` acham o executável (`.exe` ou `.cmd`, conforme a instalação).
-- Os mesmos três comandos, com o prompt pela entrada padrão, voltam com código 0 e o mesmo formato.
-- Os acentos chegam certos com `encoding="utf-8"`: o console do Windows pode usar outra página de código.
-- Se o Kiro CLI não tiver versão para Windows, o design registra isso e o README indica Claude ou Codex no Windows.
+Conferido pelo grupo em 01/12/2026, numa instalação do Windows seguindo o README:
+
+- `shutil.which` encontrou as CLIs instaladas (`.exe` ou `.cmd`, quando aplicável);
+- os prompts foram enviados pela entrada padrão;
+- Claude, Codex e Kiro retornaram no formato esperado e com código 0;
+- os acentos chegaram corretamente ao terminal e ao relatório;
+- `py -m rastro instalar` criou o comando, que funcionou fora da pasta do projeto;
+- `rastro --help`, `rastro como-usar`, análise com IA, análise com `--sem-ia` e `rastro desinstalar` foram conferidos.
+
+A coluna Windows da tabela de provedores está preenchida no design. A gravação real pelo Playwright continua sendo verificação separada da extensão R24.
