@@ -989,9 +989,9 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Revisão: sem revisor
 
 - [x] **T112 Trocar os slides pela versão final da apresentação**
-  - Entrega: a versão final dos slides (HTML único, sem nada carregado de fora) entra em `docs/apresentacao/rastro.html` no lugar de `docs/apresentacao/deck.html`, que sai; o cartão "Apresentação" da página inicial passa a abrir o arquivo novo.
+  - Entrega: a versão final dos slides (HTML único, sem nada carregado de fora) substitui o conteúdo de `docs/apresentacao/status-rastro.html`, e `docs/apresentacao/deck.html` sai; na página inicial fica um só cartão, "Apresentação", que abre `status-rastro.html`.
   - Aceite: o cartão "Apresentação" abre os slides novos no Pages, e as setas do teclado avançam os slides. *(verificação manual no navegador)*
-  - Arquivos: `docs/apresentacao/rastro.html`, `docs/index.html`
+  - Arquivos: `docs/apresentacao/status-rastro.html`, `docs/index.html`
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor
