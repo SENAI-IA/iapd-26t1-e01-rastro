@@ -19,8 +19,8 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em revisão
 
-- [ ] **T42** Instalar do zero no Windows e no Linux · fase 4 · 04–08/12 · revisão @ali.santos · Windows verificado pelo grupo; análises, instalação e desinstalação conferidas · aguardando revisão
 - [ ] **T48** Preparar a versão final · fase 4 · 04–08/12 · revisão @luiz.pagliari · PRD gerado e verificação local concluída · aguardando revisão
+
 
 - [ ] **T01** Validar o GitHub Advisory e o EPSS · fase 0 · revisão @cristiano.albino · commit eb266c5 · 06/11
 - [ ] **T02** Validar as CLIs de IA sem interação · fase 0 · revisão @luiz.pagliari · commit fb86486 · 06/11 · Windows pendente: fica para a T42
@@ -172,5 +172,6 @@ _(vazio)_
 
 ## Feito
 
+- [x] **T42** Instalar do zero no Windows e no Linux · fase 4 · revisão @ali.santos · commit c8e2de6 · 01/12
 - [x] **S02** Commitar a spec no `main` (ponto de partida f36fe80) · 06/11
 - [x] **S03** Coletar os e-mails do Git dos revisores para a linha `Co-authored-by` · antes da fase 1 · feito 06/11

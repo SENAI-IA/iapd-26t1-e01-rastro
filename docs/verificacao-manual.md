@@ -45,6 +45,6 @@ A instalação e os comandos de uso geral foram executados no Windows pelo grupo
 - localização das CLIs de IA, entrada do prompt, saída JSON/texto e acentos no terminal;
 - abertura do relatório HTML local no navegador.
 
-As imagens da execução foram apresentadas pelo grupo. O cartão T42 foi movido para **Em revisão**, aguardando a conferência do revisor @ali.santos.
+As imagens da execução foram apresentadas pelo grupo. O cartão T42 foi aprovado e movido para **Feito**.
 
 A validação específica da gravação real pelo Playwright continua registrada separadamente nos passos 19, 20 e 22, como parte da extensão R24.
