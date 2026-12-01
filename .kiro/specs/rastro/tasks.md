@@ -997,9 +997,9 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Revisão: sem revisor
 
 - [x] **T113 Publicar o link do vídeo da apresentação no README e no Pages**
-  - Entrega: o vídeo da apresentação no YouTube (https://www.youtube.com/watch?v=VC6OCWtWOAk) ganha um link no README, logo abaixo da imagem do relatório, e um cartão "Vídeo" na página inicial do Pages.
-  - Aceite: o link do README e o cartão "Vídeo" no Pages abrem o vídeo no YouTube. *(verificação manual no navegador)*
-  - Arquivos: `README.md`, `docs/index.html`
+  - Entrega: o vídeo da apresentação no YouTube (https://www.youtube.com/watch?v=VC6OCWtWOAk) aparece no README, logo abaixo da imagem do relatório, e no topo da página inicial do Pages, nos dois casos pela miniatura (a capa do deck), que abre o vídeo.
+  - Aceite: a miniatura no README e no Pages abre o vídeo no YouTube; em 390px não há rolagem lateral. *(verificação manual no navegador)*
+  - Arquivos: `README.md`, `docs/index.html`, `docs/prints/video-miniatura.png`
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor

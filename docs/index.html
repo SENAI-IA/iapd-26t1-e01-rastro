@@ -50,6 +50,11 @@ a.cartao {
 a.cartao:hover, a.cartao:focus-visible { border-color: var(--destaque); background: var(--destaque-fundo); outline: none; }
 .cartao strong { display: block; color: var(--destaque); margin-bottom: 4px; }
 .cartao span { color: var(--texto-suave); font-size: .95rem; }
+a.video { display: block; color: inherit; text-decoration: none; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); overflow: hidden; }
+a.video:hover, a.video:focus-visible { border-color: var(--destaque); outline: none; }
+a.video img { display: block; width: 100%; height: auto; }
+a.video span { display: block; padding: 12px 16px; color: var(--texto-suave); font-size: .95rem; }
+a.video strong { color: var(--destaque); }
 footer { margin-top: 48px; color: var(--texto-suave); font-size: .9rem; }
 footer a { color: var(--destaque); }
 </style>
@@ -59,9 +64,13 @@ footer a { color: var(--destaque); }
   <h1>Rastro</h1>
   <p class="lead">O Rastro descobre as bibliotecas JavaScript que um site usa e as falhas de segurança conhecidas nelas, a partir da gravação de uma visita (HAR). Aqui ficam as páginas do projeto.</p>
 
+  <a class="video" href="https://www.youtube.com/watch?v=VC6OCWtWOAk">
+    <img src="prints/video-miniatura.png" width="1280" height="720" alt="Capa do vídeo do Rastro: do primeiro passo à entrega, o que corrigir primeiro no JavaScript de um site">
+    <span><strong>Vídeo</strong> · O Rastro do pitch à entrega e em uso num site real, no YouTube.</span>
+  </a>
+
   <h2>Projeto</h2>
   <ul>
-    <li><a class="cartao" href="https://www.youtube.com/watch?v=VC6OCWtWOAk"><strong>Vídeo</strong><span>O Rastro do pitch à entrega e em uso num site real, no YouTube.</span></a></li>
     <li><a class="cartao" href="apresentacao/status-rastro.html"><strong>Apresentação</strong><span>Os slides do projeto final, do pitch à entrega. Avance com as setas do teclado.</span></a></li>
     <li><a class="cartao" href="arquitetura/arquitetura.html"><strong>Arquitetura</strong><span>As partes do Rastro e como a análise passa por elas.</span></a></li>
     <li><a class="cartao" href="cobertura/html/index.html"><strong>Cobertura dos testes</strong><span>Quanto do código os testes exercitam, arquivo por arquivo.</span></a></li>
