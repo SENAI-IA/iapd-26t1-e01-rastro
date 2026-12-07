@@ -79,6 +79,6 @@ Dado que a trava não consegue ler também barra, com o motivo: o que não foi c
 
 ## Verificação e commit
 
-Rode a [verificação](../../../README-TECNICO.md#verificação). Passou quando `ruff` e `mypy` não acusam nada, o `pytest` termina sem falhas e a pasta da regra fica acima de 80% de cobertura (menos os provedores de IA).
+Rode a [verificação](../../../docs/guia-de-desenvolvimento.md#verificação). Passou quando `ruff` e `mypy` não acusam nada, o `pytest` termina sem falhas e a pasta da regra fica acima de 80% de cobertura (menos os provedores de IA).
 
 Depois, um commit só para a task, como no [`processo.md`](../../steering/processo.md). Se o padrão de construção mudou, o steering e esta skill mudam no mesmo commit.

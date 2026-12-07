@@ -355,8 +355,8 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
 
 - [x] **T57 Rodar o Rastro de qualquer pasta**
   - Entrega: a pessoa cria o comando `rastro` com `python -m rastro instalar`, uma vez, na raiz do projeto, e remove com `rastro desinstalar`; o comando roda `analisar` e `como-usar` de qualquer pasta. O `pyproject.toml` também permite `pipx install .`.
-  - Aceite: `instalar` grava o atalho marcado na pasta do usuário, com o Python do sistema mesmo com o `.venv` ativo, e põe a pasta no PATH só se faltar, sem repetir o bloco; num terminal novo, `rastro --help` funciona fora da pasta do projeto; `desinstalar` remove só o atalho e o bloco marcados; um `rastro` sem a marca não é tocado e o comando sai com 1; o pacote montado do projeto cria o comando `rastro` e leva o `modelo.html` e os prompts; `python -m rastro` na raiz continua igual; README e README técnico com o passo a passo no Linux e no Windows (Windows a conferir na T42).
-  - Arquivos: `pyproject.toml`, `requirements-dev.txt`, `rastro/atalho.py`, `rastro/cli.py`, `rastro/__main__.py`, `tests/test_atalho.py`, `tests/test_cli.py`, `tests/test_instalacao.py`, `README.md`, `README-TECNICO.md`, `.kiro/steering/tech.md`, `.kiro/steering/structure.md`
+  - Aceite: `instalar` grava o atalho marcado na pasta do usuário, com o Python do sistema mesmo com o `.venv` ativo, e põe a pasta no PATH só se faltar, sem repetir o bloco; num terminal novo, `rastro --help` funciona fora da pasta do projeto; `desinstalar` remove só o atalho e o bloco marcados; um `rastro` sem a marca não é tocado e o comando sai com 1; o pacote montado do projeto cria o comando `rastro` e leva o `modelo.html` e os prompts; `python -m rastro` na raiz continua igual; README e guia de desenvolvimento com o passo a passo no Linux e no Windows (Windows a conferir na T42).
+  - Arquivos: `pyproject.toml`, `requirements-dev.txt`, `rastro/atalho.py`, `rastro/cli.py`, `rastro/__main__.py`, `tests/test_atalho.py`, `tests/test_cli.py`, `tests/test_instalacao.py`, `README.md`, `docs/guia-de-desenvolvimento.md`, `.kiro/steering/tech.md`, `.kiro/steering/structure.md`
   - Teste: `test_r17_3_*` e `test_r18_1_*`: instala e desinstala numa pasta de usuário falsa (`tmp_path`) e roda o atalho de outra pasta; monta o pacote sem rede (`pip wheel --no-build-isolation --no-index`) e confere o comando e os arquivos de dados; `principal()` sai com o código da execução. O PATH do Windows (registro), verificação manual na T42.
   - Requisito: R17.3, R18.1, R20.1
   - Revisão: @luiz.pagliari
@@ -589,9 +589,9 @@ Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher
   - Revisão: a definir
 
 - [x] **T64 Ensinar a gravar a visita**
-  - Entrega: README, README técnico e a tela "Como usar" com o `gravar`, nos comandos de Linux e de Windows.
+  - Entrega: README, guia de desenvolvimento e a tela "Como usar" com o `gravar`, nos comandos de Linux e de Windows.
   - Aceite: o passo a passo instala o Playwright e grava uma visita do zero nos dois sistemas; a tela "Como usar" deixa escolher o jeito de gravar (DevTools, o Rastro grava, o robô navega) e mostra só os passos dele (R24.17). Linux conferido; Windows na T42.
-  - Arquivos: `README.md`, `README-TECNICO.md`, `frontend/src/dados/guia.ts`, `frontend/src/dados/tour.ts`, `frontend/src/componentes/GuiaComoUsar.tsx`, `frontend/src/componentes/AnimacaoDoModo.tsx`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md` (painel ao vivo nos planos futuros)
+  - Arquivos: `README.md`, `docs/guia-de-desenvolvimento.md`, `frontend/src/dados/guia.ts`, `frontend/src/dados/tour.ts`, `frontend/src/componentes/GuiaComoUsar.tsx`, `frontend/src/componentes/AnimacaoDoModo.tsx`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md` (painel ao vivo nos planos futuros)
   - Teste: verificação manual.
   - Requisito: R24 (R24.17), R20.1
   - Revisão: a definir
@@ -599,7 +599,7 @@ Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher
 - [x] **T65 Mostrar no terminal que o Rastro está trabalhando**
   - Entrega: a análise mostra a etapa (`[3/7]`), os itens e o tempo; o `gravar` mostra numa linha ao vivo se está abrindo, gravando, com o robô ou salvando, e destaca o que a pessoa precisa fazer.
   - Aceite: num terminal, a linha gira e o tempo corre enquanto a IA ou a rede respondem, e cada etapa fica com `ok`; com a saída num arquivo, só os nomes das etapas, sem códigos de controle; conferido num pseudo-terminal com a análise do `loja.har` e com um `gravar` de verdade (Chrome, site local, Ctrl+C).
-  - Arquivos: `rastro/andamento.py`, `rastro/terminal.py`, `rastro/fluxo.py`, `rastro/cli.py`, `rastro/travas/conferencia.py`, `rastro/fontes/consulta.py`, `rastro/identificacao/ia.py`, `rastro/explicacao/ia.py`, `tests/test_terminal.py`, `tests/test_fluxo.py`, `tests/test_cli.py`, `README.md`, `README-TECNICO.md`, `frontend/src/dados/guia.ts`, `rastro/relatorio/modelo.html`, `.kiro/steering/structure.md`
+  - Arquivos: `rastro/andamento.py`, `rastro/terminal.py`, `rastro/fluxo.py`, `rastro/cli.py`, `rastro/travas/conferencia.py`, `rastro/fontes/consulta.py`, `rastro/identificacao/ia.py`, `rastro/explicacao/ia.py`, `tests/test_terminal.py`, `tests/test_fluxo.py`, `tests/test_cli.py`, `README.md`, `docs/guia-de-desenvolvimento.md`, `frontend/src/dados/guia.ts`, `rastro/relatorio/modelo.html`, `.kiro/steering/structure.md`
   - Teste: `test_r13_10_*`, `test_r24_18_*`, `test_r24_19_*`
   - Requisito: R13.10, R24.18, R24.19
   - Revisão: a definir
@@ -609,7 +609,7 @@ Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher
 - [x] **T66 Instalar o Rastro com um comando só**
   - Entrega: `install.sh` na raiz, rodado com `curl -fsSL https://raw.githubusercontent.com/SENAI-IA/iapd-26t1-e01-rastro/main/install.sh | bash`; o `desinstalar` mostra como limpar tudo; README e "Como usar" ensinam o comando novo em vez do `git clone`.
   - Aceite: sem Git e sem `sudo`, o instalador baixa a `main` para `~/.local/share/rastro` e cria o comando `rastro`; rodar de novo atualiza sem deixar a versão velha; uma pasta que ele não criou não é tocada; sem Python 3.10+ ou sem download, para com mensagem clara e não deixa nada; o `desinstalar` lista os comandos para apagar a pasta do instalador (só se tiver a marca, nunca a de um clone) e a `~/Rastro`, sem apagar nada; no "Como usar", o comando longo quebra a linha e o "Copiar" continua visível.
-  - Arquivos: `install.sh`, `rastro/atalho.py`, `rastro/cli.py`, `tests/test_atalho.py`, `tests/test_install_sh.py`, `README.md`, `README-TECNICO.md`, `frontend/src/dados/guia.ts`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `frontend/src/componentes/PassoDoGuia.css`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`
+  - Arquivos: `install.sh`, `rastro/atalho.py`, `rastro/cli.py`, `tests/test_atalho.py`, `tests/test_install_sh.py`, `README.md`, `docs/guia-de-desenvolvimento.md`, `frontend/src/dados/guia.ts`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `frontend/src/componentes/PassoDoGuia.css`, `rastro/relatorio/modelo.html`, `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`
   - Teste: `test_r17_4_*`: roda o `install.sh` com `sh` numa pasta de usuário falsa, baixando um `.tar.gz` montado do projeto por `file://` (sem rede); confere o comando criado, a atualização, a pasta alheia e o download que falha. Manual: `curl ... | bash` com bash e dash, `rastro --help` de outra pasta e `rastro desinstalar`; "Como usar" no Chrome, 1280 px claro e 390 px escuro.
   - Requisito: R17.4, R20.1
   - Revisão: a definir
@@ -637,7 +637,7 @@ O Rastro continua passivo em `analisar`. O comando `pentest --autorizo` faz vali
 - [x] **T68 Gravar as validações de segurança ativas**
   - Entrega: comando `python -m rastro pentest <arquivo.har> --autorizo` e `pentest.json` com formato fechado.
   - Aceite: grava em `~/Rastro/pentest/<site>/<AAAA-MM-DD_HH-MM-SS>/pentest.json`, com SHA-256 do HAR; pasta existente, HAR inválido ou sem site saem com código 1 sem gravar; terminal mostra escopo e resumo.
-  - Arquivos: `rastro/pentest/formato.py`, `rastro/pentest/leitor.py`, `rastro/pentest/gravacao.py`, `rastro/cli.py`, `tests/pentest/test_formato.py`, `tests/pentest/test_gravacao.py`, `tests/pentest/test_cli_pentest.py`, `README.md`, `README-TECNICO.md`
+  - Arquivos: `rastro/pentest/formato.py`, `rastro/pentest/leitor.py`, `rastro/pentest/gravacao.py`, `rastro/cli.py`, `tests/pentest/test_formato.py`, `tests/pentest/test_gravacao.py`, `tests/pentest/test_cli_pentest.py`, `README.md`, `docs/guia-de-desenvolvimento.md`
   - Teste: `test_r25_7_*` a `test_r25_9_*`, `test_r25_14_*`
   - Requisito: R25.7–R25.9, R25.14
   - Revisão: @geison.santos
@@ -653,7 +653,7 @@ O Rastro continua passivo em `analisar`. O comando `pentest --autorizo` faz vali
 - [x] **T70 Mostrar a aba Segurança ativa no relatório**
   - Entrega: aba e painel de validações ativas, com guia e tour atualizados.
   - Aceite: a aba só aparece com resultado; mostra host, HAR, data, resumo, três situações e autorização; o Como usar mostra o comando opcional e o Tour mostra a aba quando ela existe; claro, escuro, 400px e teclado conferidos.
-  - Arquivos: `frontend/src/tipos.ts`, `frontend/src/App.tsx`, `frontend/src/componentes/BarraSuperior.*`, `frontend/src/componentes/PainelPentest.*`, `frontend/src/componentes/ItemDoPentest.*`, `frontend/src/dados/guia.ts`, `frontend/src/dados/tour.ts`, `frontend/src/dados/glossario.ts`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `rastro/relatorio/modelo.html`, `README.md`, `README-TECNICO.md`
+  - Arquivos: `frontend/src/tipos.ts`, `frontend/src/App.tsx`, `frontend/src/componentes/BarraSuperior.*`, `frontend/src/componentes/PainelPentest.*`, `frontend/src/componentes/ItemDoPentest.*`, `frontend/src/dados/guia.ts`, `frontend/src/dados/tour.ts`, `frontend/src/dados/glossario.ts`, `frontend/src/componentes/IlustracaoDoGuia.tsx`, `rastro/relatorio/modelo.html`, `README.md`, `docs/guia-de-desenvolvimento.md`
   - Teste: verificação manual.
   - Requisito: R25.12
   - Revisão: @halan.bacca
@@ -825,7 +825,7 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
 - [x] **T92 Separar o histórico e versionar a decisão 11**
   - Entrega: `docs/historico/` com os registros de uma etapa (spikes, análise inicial do pentest, `dependencias.md`, pitch inicial), cada um com uma linha no topo dizendo a data e que nomes de arquivo podem ter mudado; a decisão 11 entra no repositório.
   - Aceite: nenhum link aponta para o lugar antigo; a decisão 11 deixa de estar no `.git/info/exclude` e cita os caminhos atuais.
-  - Arquivos: `docs/historico/`, `docs/decisoes/`, `.kiro/steering/structure.md`, `.kiro/specs/rastro/design.md`, `README.md`, `README-TECNICO.md`, `avaliacao/`
+  - Arquivos: `docs/historico/`, `docs/decisoes/`, `.kiro/steering/structure.md`, `.kiro/specs/rastro/design.md`, `README.md`, `docs/guia-de-desenvolvimento.md`, `avaliacao/`
   - Teste: não se aplica (documentação); conferência de links quebrados.
   - Requisito: R19.4
   - Revisão: @cristiano.albino
@@ -840,16 +840,16 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
 
 - [x] **T94 Reescrever o README no ritmo do Como usar**
   - Entrega: `README.md` para ler e sair usando, na ordem do guia "Como usar" (antes de começar, instalar, escolher o modo de gravar e seus passos, abrir o relatório, proteções opcionais, problemas comuns, seus dados), com uma seção curta "Desenvolvido com IA" e links de uma linha para o detalhe técnico.
-  - Aceite: os passos e nomes batem com `frontend/src/conteudo/guia.ts`; nenhum link quebrado; nada técnico repetido do `README-TECNICO.md`.
+  - Aceite: os passos e nomes batem com `frontend/src/conteudo/guia.ts`; nenhum link quebrado; nada técnico repetido do `docs/guia-de-desenvolvimento.md`.
   - Arquivos: `README.md`
   - Teste: não se aplica (documentação); comandos conferidos no terminal.
   - Requisito: R19.4
   - Revisão: @halan.bacca
 
-- [x] **T95 Deixar o README técnico só para desenvolvimento**
-  - Entrega: `README-TECNICO.md` com o que só o time precisa (preparar o ambiente, verificação, build do frontend, mapa da documentação, resultados com link) e o roteiro manual com as pendências do Windows numa lista só em `docs/verificacao-manual.md`.
+- [x] **T95 Deixar o guia de desenvolvimento só para desenvolvimento**
+  - Entrega: `docs/guia-de-desenvolvimento.md` com o que só o time precisa (preparar o ambiente, verificação, build do frontend, mapa da documentação, resultados com link) e o roteiro manual com as pendências do Windows numa lista só em `docs/verificacao-manual.md`.
   - Aceite: nenhum passo de uso repetido do `README.md`; números e nomes atuais.
-  - Arquivos: `README-TECNICO.md`, `docs/verificacao-manual.md`
+  - Arquivos: `docs/guia-de-desenvolvimento.md`, `docs/verificacao-manual.md`
   - Teste: não se aplica (documentação).
   - Requisito: R19.4
   - Revisão: @luiz.pagliari
@@ -857,13 +857,13 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
 - [x] **T96 Enxugar a spec viva, as decisões e o steering**
   - Entrega: `design.md` sem lista arquivo a arquivo (aponta para `structure.md`), sem histórico de tasks e com nomes atuais; decisões com os caminhos atuais, a 13 absorvendo a análise do pentest; steering e skill sem repetir o que tem fonte única.
   - Aceite: cada assunto tem uma fonte única e os outros apontam para ela; nenhuma menção a arquivo que não existe mais.
-  - Arquivos: `.kiro/specs/rastro/design.md`, `.kiro/specs/rastro/requirements.md`, `docs/decisoes/`, `.kiro/steering/`, `.kiro/skills/rastro-nova-regra/SKILL.md`, `avaliacao/`, `README-TECNICO.md` (aviso do tour aponta para o steering)
+  - Arquivos: `.kiro/specs/rastro/design.md`, `.kiro/specs/rastro/requirements.md`, `docs/decisoes/`, `.kiro/steering/`, `.kiro/skills/rastro-nova-regra/SKILL.md`, `avaliacao/`, `docs/guia-de-desenvolvimento.md` (aviso do tour aponta para o steering)
   - Teste: não se aplica (documentação); busca por nomes antigos.
   - Requisito: R19.4
   - Revisão: @geison.santos
 
 - [x] **T89 Atualizar diagrama, steering e documentação para a estrutura nova**
-  - Entrega: diagrama, `structure.md`, `codigo-python.md`, `frontend-react.md`, skill `rastro-nova-regra` e README técnico com os nomes novos.
+  - Entrega: diagrama, `structure.md`, `codigo-python.md`, `frontend-react.md`, skill `rastro-nova-regra` e guia de desenvolvimento com os nomes novos.
   - Aceite: nenhum documento cita arquivo que não existe mais.
   - Arquivos: `docs/arquitetura/arquitetura.html`, `docs/cobertura/linux.md`, `docs/cobertura/html/` (steering, skill e READMEs foram atualizados nas T94 a T96)
   - Teste: não se aplica (documentação).

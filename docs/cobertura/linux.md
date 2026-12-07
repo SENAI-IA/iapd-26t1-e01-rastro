@@ -1,6 +1,6 @@
 # Verificação no Linux
 
-Resultado dos comandos da seção [Verificação](../../README-TECNICO.md#verificação) do README técnico, rodados na máquina local.
+Resultado dos comandos da seção [Verificação](../guia-de-desenvolvimento.md#verificação) do guia de desenvolvimento, rodados na máquina local.
 
 | | |
 |---|---|
