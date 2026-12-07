@@ -10,7 +10,7 @@ A análise não acessa o site: só lê a gravação. Testar as proteções do si
 
 **Vídeo:** o Rastro do pitch à entrega e em uso num site real (YouTube).
 
-[![Vídeo do Rastro no YouTube](docs/prints/video-miniatura.png)](https://www.youtube.com/watch?v=VC6OCWtWOAk)
+<a href="https://www.youtube.com/watch?v=VC6OCWtWOAk"><img src="docs/prints/video-miniatura.png" alt="Vídeo do Rastro no YouTube" width="640"></a>
 
 O mesmo passo a passo, com figuras, abre no navegador com `rastro como-usar`.
 
