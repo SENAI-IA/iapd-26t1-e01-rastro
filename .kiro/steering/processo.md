@@ -5,7 +5,7 @@
 - A spec (`.kiro/specs/rastro/`: requirements, design, tasks) vem antes do código.
 - Cada tarefa do `tasks.md` é marcada como concluída **no mesmo commit** que a implementa.
 - Steering e skill são atualizados no mesmo commit da mudança de padrão.
-- O README tem o resumo de "Desenvolvido com IA"; a seção completa, com spec, steering e skill e como foram usados, fica no [README técnico](../../README-TECNICO.md#desenvolvido-com-ia).
+- O README tem o resumo de "Desenvolvido com IA"; a seção completa, com spec, steering e skill e como foram usados, fica no [guia de desenvolvimento](../../docs/guia-de-desenvolvimento.md#desenvolvido-com-ia).
 
 ## Tasks bem definidas
 
@@ -44,7 +44,7 @@ Tamanho: até meio dia de trabalho. Se a descrição precisa de "e", são duas t
 ## Autoria, revisão e kanban
 
 - **Tudo direto no `main`, sem branch e sem MR**, uma task por vez, um commit por task. Push logo depois. (A extensão "Gravar a visita", T58–T65, correu numa branch, `feat/gravar`, e voltou ao `main` por merge, sem rebase.)
-- Antes do commit, a [verificação](../../README-TECNICO.md#verificação) passa na máquina local.
+- Antes do commit, a [verificação](../../docs/guia-de-desenvolvimento.md#verificação) passa na máquina local.
 - **Revisor é coautor desde o commit:** a mensagem termina com `Co-authored-by: <Nome> <e-mail do Git>`. Revisores por área e linhas de coautoria no `tasks.md`.
 - **Revisão depois do commit:** o revisor confere o commit (`git show`), o critério de aceite e a verificação. Ajuste vira commit novo `fix(...) (Tnn)`. Commit enviado nunca é reescrito.
 - **Estado no `kanban.md`:** o cartão anda (a fazer → em andamento → em revisão → feito) junto com os commits. Uma task em andamento por vez e no máximo 3 em revisão.

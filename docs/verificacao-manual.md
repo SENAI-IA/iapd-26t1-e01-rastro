@@ -1,6 +1,6 @@
 # Verificação manual
 
-Os critérios marcados *(verificação manual)* na [spec](../.kiro/specs/rastro/requirements.md) só se conferem olhando a tela; os demais têm teste automático com o ID no nome (ver [Verificação](../README-TECNICO.md#verificação)).
+Os critérios marcados *(verificação manual)* na [spec](../.kiro/specs/rastro/requirements.md) só se conferem olhando a tela; os demais têm teste automático com o ID no nome (ver [Verificação](guia-de-desenvolvimento.md#verificação)).
 
 Gere um relatório com IA e um com `--sem-ia` do mesmo HAR (`avaliacao/webgoat.har`) e siga a tabela. Os comandos usam `python3 -m rastro`; com o comando instalado, `rastro`; no Windows, `py -m rastro`.
 

@@ -19,6 +19,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em revisão
 
+- [ ] **S05** Organizar o guia de desenvolvimento em `docs/` · ajuste de documentação · sem revisor
 
 - [ ] **T03** Validar o HAR real e o bundle do Juice Shop · fase 0 · revisão @ali.santos · commit aa551a5 · 06/11 · HAR do Chrome conferido na T04
 - [ ] **T04** Montar a avaliação · fase 0 · revisão @geison.santos · commit afc4586 · 06/11 · pendente: exportar do Chrome o HAR sanitized e o completo e conferir (`avaliacao/README.md`)
@@ -153,7 +154,7 @@ _(vazio)_
 - [x] **T92** Separar o histórico e versionar a decisão 11 · rodada de legibilidade · revisão @cristiano.albino · 26/11 · commit ec1edb8 · 26/11
 - [x] **T93** Numerar as travas como a decisão 06 · rodada de legibilidade · revisão @cristiano.albino · 26/11 · commit fe4a043 · 26/11
 - [x] **T94** Reescrever o README no ritmo do Como usar · rodada de legibilidade · revisão @halan.bacca · 26/11 · commit 58f2a4a · 26/11
-- [x] **T95** Deixar o README técnico só para desenvolvimento · rodada de legibilidade · revisão @luiz.pagliari · 26/11 · commit 8babceb · 26/11
+- [x] **T95** Deixar o guia de desenvolvimento só para desenvolvimento · rodada de legibilidade · revisão @luiz.pagliari · 26/11 · commit 8babceb · 26/11
 - [x] **T96** Enxugar a spec viva, as decisões e o steering · rodada de legibilidade · revisão @geison.santos · 26/11 · commit 7b9a6da · 26/11
 - [x] **T89** Atualizar diagrama, steering e documentação para a estrutura nova · rodada de legibilidade · revisão @geison.santos · 26/11 · commit 63f9871 · 26/11
 - [x] **T97** Deixar o replay da visita mais discreto · ajustes do relatório · sem revisor · commit 6800929 · ajuste 32f0ac8 · 27/11

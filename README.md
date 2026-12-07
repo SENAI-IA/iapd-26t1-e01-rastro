@@ -220,11 +220,11 @@ O Rastro foi construído com um agente de IA guiado por arquivos versionados no 
 - o [steering](.kiro/steering/) traz os padrões que o agente segue em toda task;
 - a [skill `rastro-nova-regra`](.kiro/skills/rastro-nova-regra/SKILL.md) é o passo a passo para acrescentar checagem, fonte de dados, provedor de IA ou trava.
 
-Como cada um foi usado: [Desenvolvido com IA, no README técnico](README-TECNICO.md#desenvolvido-com-ia).
+Como cada um foi usado: [Desenvolvido com IA, no guia de desenvolvimento](docs/guia-de-desenvolvimento.md#desenvolvido-com-ia).
 
 ## Para quem desenvolve
 
-Instalação com Git, análise sem IA em detalhe, `--saida`, `GITHUB_TOKEN` e `NVD_API_KEY`, verificação, cobertura e arquitetura estão no [README técnico](README-TECNICO.md); as decisões, em [`docs/decisoes/`](docs/decisoes/), e o diagrama, em [`docs/arquitetura/arquitetura.html`](docs/arquitetura/arquitetura.html).
+Instalação com Git, análise sem IA em detalhe, `--saida`, `GITHUB_TOKEN` e `NVD_API_KEY`, verificação, cobertura e arquitetura estão no [guia de desenvolvimento](docs/guia-de-desenvolvimento.md); as decisões, em [`docs/decisoes/`](docs/decisoes/), e o diagrama, em [`docs/arquitetura/arquitetura.html`](docs/arquitetura/arquitetura.html).
 
 ## Créditos
 

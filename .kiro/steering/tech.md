@@ -49,7 +49,7 @@ Tudo precisa funcionar nos dois.
 
 ## Testes
 
-- Sem CI: `ruff`, `mypy` e `pytest` rodam na máquina local, no Windows e no Linux, antes de cada entrega. Os comandos, a cobertura (mínimo de 60% nas regras de negócio, meta 80%) e o relatório HTML estão na [Verificação do README técnico](../../README-TECNICO.md#verificação).
+- Sem CI: `ruff`, `mypy` e `pytest` rodam na máquina local, no Windows e no Linux, antes de cada entrega. Os comandos, a cobertura (mínimo de 60% nas regras de negócio, meta 80%) e o relatório HTML estão na [Verificação do guia de desenvolvimento](../../docs/guia-de-desenvolvimento.md#verificação).
 - O resultado de cada sistema, com o número das regras de negócio, fica em `docs/cobertura/<sistema>.md`, atualizado a cada verificação.
 - Fonte de dados, registro do npm e IA trocados por dublês: testes não acessam rede (um `conftest.py` bloqueia).
 - Testes de frontend não são obrigatórios.

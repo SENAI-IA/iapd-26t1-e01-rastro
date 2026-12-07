@@ -489,7 +489,7 @@ Toda contagem que a tela mostra já vem no `resumo` (`relatorio/resumo_do_relato
 
 ### HTML
 
-O relatório é um único HTML com o JSON embutido ([decisão 05](../../../docs/decisoes/05-react-num-html-unico.md)); como refazer o build está no [`README-TECNICO.md`](../../../README-TECNICO.md#frontend-só-para-quem-muda-o-relatório).
+O relatório é um único HTML com o JSON embutido ([decisão 05](../../../docs/decisoes/05-react-num-html-unico.md)); como refazer o build está no [`guia-de-desenvolvimento.md`](../../../docs/guia-de-desenvolvimento.md#frontend-só-para-quem-muda-o-relatório).
 
 1. O build gera um HTML com JS, CSS, fontes e logo embutidos, versionado como `rastro/relatorio/modelo.html` (R20.2).
 2. `relatorio/pagina_do_relatorio.py`: `montar_html(modelo, relatorio)` (pura; `ler_modelo()` lê o modelo com `importlib.resources`) põe o JSON dentro de `<script id="dados" type="application/json"></script>`, trocando todo `<` por `\u003c`. Ainda é JSON válido e nenhum `</script>` ou `<!--` dos dados chega ao HTML; escapar só `</` deixaria `<!--<script>` mudar o estado do analisador do navegador. Modelo sem a tag, ou com ela repetida, é recusado (`ModeloSemTagDosDados`).
@@ -589,7 +589,7 @@ Código 0 significa que a análise terminou, mesmo com achados. As mensagens vã
   - Ponta a ponta: `fluxo_da_analise.analisar` e o comando `analisar` com `tests/dados/loja.har` e os dublês de `tests/dubles.py` (`ConectorFalso`, `RegistroFalso`, `ProvedorFalso`, `OsvFalso`, `NvdFalso`), conferindo o JSON campo a campo.
   - Travas com casos de invenção: para cada trava, ao menos um teste em que a IA (dublê) inventa algo — versão que não está no trecho, trecho que não foi enviado, pacote que não existe, CVE que não estava na entrada — e a trava barra.
 - **Sem rede:** nenhum teste chama a API ou uma CLI de IA de verdade; um `conftest.py` bloqueia a rede (R19.2).
-- **Verificação e cobertura:** os comandos, o mínimo de cobertura e onde fica o resultado de cada sistema estão no [`README-TECNICO.md`](../../../README-TECNICO.md#verificação). O resultado do Linux está em [`docs/cobertura/linux.md`](../../../docs/cobertura/linux.md); o do Windows (`docs/cobertura/windows.md`) é criado na T42.
+- **Verificação e cobertura:** os comandos, o mínimo de cobertura e onde fica o resultado de cada sistema estão no [`guia-de-desenvolvimento.md`](../../../docs/guia-de-desenvolvimento.md#verificação). O resultado do Linux está em [`docs/cobertura/linux.md`](../../../docs/cobertura/linux.md); o do Windows (`docs/cobertura/windows.md`) é criado na T42.
 
 ## 16. Decisões
 
