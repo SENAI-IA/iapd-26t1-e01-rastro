@@ -76,6 +76,7 @@ _(vazio)_
 - [x] **T61** Avisar sobre a sessão gravada no HAR · extensão · revisão a definir · 13/11 · commit 85e7514 · 13/11
 - [x] **T62** Navegar sozinho com travas · extensão · revisão a definir · 13/11 · commit d347d40 · 13/11
 - [x] **T63** Combinar o robô com a navegação da pessoa · extensão · revisão a definir · 13/11 · commit 5f220e5 · 13/11
+- [x] **T65** Mostrar no terminal que o Rastro está trabalhando · extensão · revisão a definir · commits 03f0c04, 2b35583 · 13/11
 - [x] **T01** Validar o GitHub Advisory e o EPSS · fase 0 · revisão @cristiano.albino · commit eb266c5 · 06/11
 - [x] **T02** Validar as CLIs de IA sem interação · fase 0 · revisão @luiz.pagliari · commit fb86486 · 06/11
 - [x] **T07** Escrever a skill `rastro-nova-regra` · fase 0 · revisão @luiz.pagliari · commit 3536553 · 06/11 · aceite só em T10 e T19 (uso real da skill)
