@@ -29,6 +29,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T59** Especificar a gravação da visita · extensão · revisão a definir · 13/11 · pendente: PRD e pitch (só em PDF)
 - [ ] **T60** Gravar a visita à mão com `rastro gravar` · extensão · revisão a definir · 13/11 · pendente: fechar a janela e Windows (T42)
 - [ ] **T64** Ensinar a gravar a visita · extensão · revisão a definir · 13/11 · pendente: Windows (T42)
+- [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · commit 770de52 · 07/12 · vídeo público conferido sem login
 - [ ] **T113** Publicar o link do vídeo da apresentação no README e no Pages · ajustes do relatório · sem revisor · commit 770de52 · 01/12
 
 ## A fazer
@@ -51,7 +52,6 @@ _(vazio)_
 
 ### Fase 4. Entregar
 
-- [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · bloqueada: vídeo do YouTube privado, apesar do link existir no README
 
 ### Extensão: OSV e NVD (só se houver tempo, até 02/12)
 
@@ -173,5 +173,6 @@ _(vazio)_
 - [x] **T110** Publicar no GitHub Pages a página inicial, a apresentação, a arquitetura, a cobertura e relatórios de exemplo · ajustes do relatório · sem revisor · commit bd17b05 · 30/11
 - [x] **T111** Publicar no GitHub Pages os slides da apresentação final · ajustes do relatório · sem revisor · commit 36642f7 · 30/11
 - [x] **T112** Trocar os slides pela versão final da apresentação · ajustes do relatório · sem revisor · commit e9de4ef · 01/12
+- [x] **T65** Mostrar no terminal que o Rastro está trabalhando · extensão · revisão a definir · commit 03f0c04 · 13/11
 - [x] **S02** Commitar a spec no `main` (ponto de partida f36fe80) · 06/11
 - [x] **S03** Coletar os e-mails do Git dos revisores para a linha `Co-authored-by` · antes da fase 1 · feito 06/11

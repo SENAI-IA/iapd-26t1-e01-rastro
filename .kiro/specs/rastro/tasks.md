@@ -487,14 +487,14 @@ Assim, o histórico levado para a org SENAI-IA conta a construção task por tas
   - Revisão: @luiz.pagliari
   - Pendente: a medição dos três HARs está publicada, mas falta o tempo de triagem manual; o Codex também ficou fora da medição por falta de credencial válida.
 
-- [ ] **T47 Gravar a apresentação e o demo**
+- [x] **T47 Gravar a apresentação e o demo**
   - Entrega: apresentação de slides narrada e demo do HAR exportado ao relatório e à task aberta.
   - Aceite: links das gravações no README.
   - Arquivos: `README.md`
   - Teste: não se aplica.
   - Requisito: entregável do curso
   - Revisão: @halan.bacca
-  - Pendente: o link da gravação existe no README, mas o vídeo está privado no YouTube; o aceite não foi comprovado para acesso anônimo.
+  - Conclusão: o vídeo "Do primeiro passo à entrega" (https://www.youtube.com/watch?v=VC6OCWtWOAk) cobre a apresentação e o demo e está no README e no Pages (T113). Em 07/12 o endpoint oEmbed do YouTube o devolveu sem login, o que comprova o acesso anônimo.
 
 - [x] **T48 Preparar a versão final**
   - Entrega: PRD final em `docs/prd.pdf`, com o pitch já em `docs/` e o logo em `frontend/src/assets/`; a spec, o steering e o README citam só esses arquivos.
@@ -551,7 +551,7 @@ Sem revisor definido: os commits saem sem `Co-authored-by` até o grupo escolher
   - Entrega: R24 no `requirements.md`, seção nova no `design.md` e a decisão 12 (o Rastro abre um navegador que a pessoa controla, com Playwright opcional).
   - Aceite: R24 cobre o comando, as dependências que faltam, a pasta da gravação, o aviso sobre a sessão no HAR, a análise ao fim, o robô e suas travas; o `product.md` e o `tech.md` deixam de pôr o Playwright como fora do escopo e explicam a exceção à dependência zero e à regra de rede; o PRD e o pitch acompanham.
   - Arquivos: `.kiro/specs/rastro/requirements.md`, `.kiro/specs/rastro/design.md`, `.kiro/specs/rastro/dependencias.md`, `docs/decisoes/12-gravar-com-playwright.md`, `.kiro/steering/product.md`, `.kiro/steering/tech.md`, `.kiro/steering/structure.md`
-  - Pendente: o PRD (`docs/prd.pdf`) e o pitch só existem em PDF, sem o fonte no repositório; ficam para quando o grupo decidir entregar a extensão.
+  - Conclusão: o `docs/prd.pdf` final (T48) já traz o `gravar`, o Playwright opcional e a segurança ativa. Sobra só o pitch, que ficou como registro histórico em `docs/historico/pitch-inicial.pdf` e não cita a extensão.
   - Teste: não se aplica.
   - Requisito: R24
   - Revisão: a definir
