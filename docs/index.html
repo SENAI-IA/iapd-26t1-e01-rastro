@@ -38,6 +38,11 @@ body {
 }
 main { max-width: 880px; margin: 0 auto; padding: 40px 16px 64px; }
 h1 { font: 600 2.2rem/1.1 var(--fonte-titulo); margin: 0 0 8px; color: var(--destaque); }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
+.topo h1 { margin: 0; }
+a.jogo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--texto-suave); opacity: .6; transition: opacity .2s, color .2s, background .2s; }
+a.jogo:hover, a.jogo:focus-visible { opacity: 1; color: var(--destaque); background: var(--destaque-fundo); outline: none; }
+@media (prefers-reduced-motion: reduce) { a.jogo { transition: none; } }
 .lead { color: var(--texto-suave); margin: 0 0 32px; max-width: 62ch; }
 h2 { font: 600 1.25rem/1.2 var(--fonte-titulo); margin: 32px 0 12px; }
 .secao-nota { color: var(--texto-suave); margin: -4px 0 12px; font-size: .95rem; }
@@ -61,7 +66,12 @@ footer a { color: var(--destaque); }
 </head>
 <body>
 <main>
-  <h1>Rastro</h1>
+  <div class="topo">
+    <h1>Rastro</h1>
+    <a class="jogo" href="jogo/siga-o-rastro.html" title="Siga o Rastro: jogo de perguntas sobre o projeto" aria-label="Siga o Rastro, jogo de perguntas sobre o projeto">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7.5h11a4 4 0 0 1 3.9 3.1l1 4.6a2.6 2.6 0 0 1-4.5 2.2l-2.1-2.4H8.2l-2.1 2.4a2.6 2.6 0 0 1-4.5-2.2l1-4.6a4 4 0 0 1 3.9-3.1z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg>
+    </a>
+  </div>
   <p class="lead">O Rastro descobre as bibliotecas JavaScript que um site usa e as falhas de segurança conhecidas nelas, a partir da gravação de uma visita (HAR). Aqui ficam as páginas do projeto.</p>
 
   <a class="video" href="https://www.youtube.com/watch?v=VC6OCWtWOAk">
@@ -74,7 +84,6 @@ footer a { color: var(--destaque); }
     <li><a class="cartao" href="apresentacao/status-rastro.html"><strong>Apresentação</strong><span>Os slides do projeto final, do pitch à entrega. Avance com as setas do teclado.</span></a></li>
     <li><a class="cartao" href="arquitetura/arquitetura.html"><strong>Arquitetura</strong><span>As partes do Rastro e como a análise passa por elas.</span></a></li>
     <li><a class="cartao" href="cobertura/html/index.html"><strong>Cobertura dos testes</strong><span>Quanto do código os testes exercitam, arquivo por arquivo.</span></a></li>
-    <li><a class="cartao" href="jogo/siga-o-rastro.html"><strong>Siga o Rastro</strong><span>Desafios de 15 perguntas sorteadas entre 50, com 60 segundos e pontos por acerto, para aprender o produto, as decisões e o código.</span></a></li>
   </ul>
 
   <h2>Relatórios de exemplo</h2>
