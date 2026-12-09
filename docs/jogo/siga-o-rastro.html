@@ -71,6 +71,12 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px sol
 .num{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q{font:600 clamp(22px,2.6vw,28px)/1.2 "IBM Plex Sans Condensed",sans-serif;margin:16px 0 14px;text-wrap:pretty}
 pre{overflow-x:auto;background:var(--sup2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 16px;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.t-k{color:var(--ia);font-weight:500}
+.t-k2{color:var(--bad)}
+.t-f{color:var(--acc);font-weight:500}
+.t-s{color:var(--ok)}
+.t-n{color:light-dark(#9E560C,#F0A456)}
+.t-c{color:var(--soft);font-style:italic}
 code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
 .opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;min-height:52px;border:1.5px solid var(--line);border-radius:8px;background:var(--sup);line-height:1.45}
@@ -245,6 +251,11 @@ let tick=null,left=SIM_T,tIdx=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const PY=/(#[^\n]*)|((?:\bf)?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(def|return|if|not|for|in|is|and|or|else|elif|with|as|import|from|class|try|except|raise|lambda|None|True|False)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
+function hl(src){let out="",last=0,m;PY.lastIndex=0;
+ while((m=PY.exec(src))){const t=m[0];const k=m[1]?"c":m[2]?"s":m[3]?(/^(None|True|False)$/.test(m[3])?"k2":"k"):m[4]?"n":"f";
+  out+=esc(src.slice(last,m.index))+`<span class="t-${k}">${esc(t)}</span>`;last=PY.lastIndex}
+ return out+esc(src.slice(last))}
 function rnd(seed){let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647}
 function shuffle(arr,seed){const r=rnd(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({res:st.res,best:st.best}))}catch(e){}}
@@ -297,7 +308,7 @@ function renderQ(){
  const last=st.pos===st.order.length-1;
  $("stage").innerHTML=`<div class="meta"><span class="tag">${esc(C[q.c])}</span><span class="tag ${q.t==="c"?"com":"tec"}">Visão ${q.t==="c"?"de negócio":"técnica"}</span><span class="num">Pergunta ${st.pos+1} de ${st.order.length} · nº ${i+1}</span></div>
  ${!a?`<div class="clock${left<=10?" low":""}" id="tm" role="timer" aria-label="Tempo restante"><b id="tmTxt">${left} s</b><div class="timer"><i style="width:${left/SIM_T*100}%"></i></div></div>`:""}
- <h2 class="q">${fmt(q.q)}</h2>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:""}
+ <h2 class="q">${fmt(q.q)}</h2>${q.code?`<pre><code>${hl(q.code)}</code></pre>`:""}
  <ol class="opts">${opts}</ol>
  ${fb}
  <div class="nav">${st.mode!=="simulado"?`<button class="ghost" id="bPrev" ${st.pos===0?"disabled":""}>Anterior</button>`:"<span></span>"}
