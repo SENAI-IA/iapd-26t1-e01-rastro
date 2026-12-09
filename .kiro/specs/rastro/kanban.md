@@ -31,6 +31,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T64** Ensinar a gravar a visita · extensão · revisão a definir · 13/11 · pendente: Windows (T42)
 - [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · commit 770de52 · 07/12 · vídeo público conferido sem login
 - [ ] **T113** Publicar o link do vídeo da apresentação no README e no Pages · ajustes do relatório · sem revisor · commit 770de52 · 01/12
+- [ ] **T114** Publicar no Pages o jogo Siga o Rastro, um quiz para aprender o projeto · ajustes do relatório · sem revisor · 09/12
 
 ## A fazer
 

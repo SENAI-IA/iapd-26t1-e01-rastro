@@ -1007,3 +1007,11 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor
+
+- [x] **T114 Publicar no Pages o jogo Siga o Rastro, um quiz para aprender o projeto**
+  - Entrega: `docs/jogo/siga-o-rastro.html`, um HTML único sem nada carregado de fora (fontes IBM Plex embutidas), com 50 perguntas de quatro alternativas sobre o produto, a arquitetura, a nota de risco, a IA e as travas, o código, a segurança e os resultados. Cada resposta traz a explicação, a resposta em uma frase e o arquivo do repositório onde ler mais. Cada rodada abre numa tela de início com as regras, e o tempo só corre depois do botão Começar. Cada pergunta tem 60 segundos no cronômetro, e o tempo esgotado conta como erro. Acerto vale 100 pontos mais 2 por segundo que sobrou (até 220 por pergunta), e o recorde do Desafio fica salvo. Dois modos: Desafio (15 perguntas sorteadas entre as 50, sem voltar; é o que abre) e Revisar erradas; o progresso fica no navegador de quem joga. Na página inicial do Pages entra o cartão "Siga o Rastro".
+  - Aceite: o cartão "Siga o Rastro" abre o jogo no Pages; o jogo abre parado na tela de início e só depois de Começar o cronômetro corre de 60 a 0 em cada pergunta e, ao zerar, marca a pergunta como errada; o placar soma os pontos de cada acerto; em 390px não há rolagem lateral. *(verificação manual no navegador)*
+  - Arquivos: `docs/jogo/siga-o-rastro.html`, `docs/index.html`
+  - Teste: a página, verificação manual.
+  - Requisito: entregável do curso
+  - Revisão: sem revisor
