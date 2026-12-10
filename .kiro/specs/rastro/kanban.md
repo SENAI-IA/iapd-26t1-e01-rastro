@@ -19,6 +19,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em revisão
 
+- [ ] **T117** Criar o núcleo da cerca com as regras de segredo, comando destrutivo e saída de rede · extensão · revisão a definir · 09/12 · `rm -rf` barra sempre (a T118 decide se pergunta em pasta temporária) · `guardas/` fica fora da cobertura, que mede só `rastro/`
 - [ ] **T116** Confirmar o protocolo do gancho de pré-ferramenta no Kiro · extensão · revisão a definir · 09/12 · formato registrado na decisão 15
 
 - [ ] **S05** Organizar o guia de desenvolvimento em `docs/` · ajuste de documentação · sem revisor

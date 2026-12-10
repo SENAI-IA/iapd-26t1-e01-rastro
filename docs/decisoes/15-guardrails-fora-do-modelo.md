@@ -1,6 +1,6 @@
 # Decisão 15: o guardrail é código fora do modelo
 
-Requisitos: R21 e R25. Riscos: R13, R05 e R15 do [mapa de riscos](../mapa-de-riscos.md). Código previsto: `guardas/cerca.py` e `.kiro/hooks/cerca.json` (T117 a T119). Casos de teste: [ficha de cercas](../ficha-de-cercas.md).
+Requisitos: R21 e R25. Riscos: R13, R05 e R15 do [mapa de riscos](../mapa-de-riscos.md). Código previsto: `guardas/cerca.py` e `.kiro/hooks/cerca.json` (T117 a T120). Casos de teste: [ficha de cercas](../ficha-de-cercas.md).
 
 ## Contexto
 

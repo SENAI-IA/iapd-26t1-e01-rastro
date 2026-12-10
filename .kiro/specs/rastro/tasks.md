@@ -1019,7 +1019,7 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
 ## Extensão: guardrails fora do modelo (aula 23, até 10/12)
 
 - [x] **T115 Mapear o risco dos agentes e registrar a decisão das cercas**
-  - Entrega: `docs/decisoes/15-guardrails-fora-do-modelo.md` (contexto, decisão em três cercas, limites e alternativas) e o início de `docs/ficha-de-cercas.md`, que resume o enquadramento na Regra de Dois já feito em `docs/mapa-de-riscos.md` e deixa as seções de cada cerca para as T119 a T121.
+  - Entrega: `docs/decisoes/15-guardrails-fora-do-modelo.md` (contexto, decisão em três cercas, limites e alternativas) e o início de `docs/ficha-de-cercas.md`, que resume o enquadramento na Regra de Dois já feito em `docs/mapa-de-riscos.md` e deixa as seções de cada cerca para as T120 a T122.
   - Aceite: cada agente (IA do `analisar`, `pentest`, agente de desenvolvimento) tem A, B e C marcados e a decisão diz o que foi cortado; o texto afirma só o que o código faz (conferido em `ia/sanitizacao.py`, `ia/provedores/` e `pentest/privacidade.py`) e registra que regex se contorna e que rede fechada e container ficam fora do escopo.
   - Arquivos: `docs/decisoes/15-guardrails-fora-do-modelo.md`, `docs/ficha-de-cercas.md`
   - Teste: nenhum (documentação).
@@ -1030,5 +1030,12 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Aceite: foram observados, numa sessão nova, o JSON de um `execute_bash` e de um `fs_write`; um comando com o marcador foi barrado e o motivo escrito no stderr chegou ao agente; um comando sem o marcador rodou normalmente. A decisão lista os campos observados e nenhum hook temporário fica em `.kiro/hooks/`.
   - Arquivos: `.kiro/hooks/` (temporários, removidos), `docs/decisoes/15-guardrails-fora-do-modelo.md`
   - Teste: verificação manual, com as saídas anotadas na decisão.
+  - Requisito: entregável do curso
+  - Revisão: a definir
+- [x] **T117 Criar o núcleo da cerca com as regras de segredo, comando destrutivo e saída de rede**
+  - Entrega: `guardas/cerca.py`, o gancho de pré-ferramenta. A decisão (`decidir(evento)`, que devolve passar ou barrar com o motivo) é função pura; ler a entrada padrão, escrever o motivo no stderr e escolher o código de saída ficam na borda (`principal`). Regras: `.env` e `.env.*` barram, e `.env.example`, `.env.sample` e `.env.template` passam; `rm` com recursão e força, `git push --force` (também `-f` e `--force-with-lease`) e `git reset --hard` barram; `curl` e `wget` no início de uma chamada barram. O comando é lido de `tool_input.command` (`execute_bash`) e o caminho de `tool_input.path` ou `tool_input.targetFile` (ferramentas de arquivo); o conteúdo escrito num arquivo não é conferido. Evento que não é JSON de objeto é barrado. Só biblioteca padrão.
+  - Aceite: `python -m pytest tests/guardas -q` passa, cada regra tem casos que barram e casos que passam (`cat .env.example`, `source .venv/bin/activate`, `rm -r pasta`, `git push`, `grep curl README.md`, `pip install -r requirements-dev.txt`, `npm install`), e a cerca rodada como programa sai com código 2 e o motivo no stderr, ou com código 0 sem mensagem. `ruff` e `mypy` sem erros.
+  - Arquivos: `guardas/__init__.py`, `guardas/cerca.py`, `tests/guardas/__init__.py`, `tests/guardas/test_cerca.py`
+  - Teste: `tests/guardas/test_cerca.py`
   - Requisito: entregável do curso
   - Revisão: a definir

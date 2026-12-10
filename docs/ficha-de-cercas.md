@@ -14,16 +14,16 @@ O mapa completo está no [mapa de riscos](mapa-de-riscos.md#enquadramento-na-reg
 
 ## Cerca 1: permissão e gancho
 
-_Casos que passam e que barram: preenchidos na T119._
+_Casos que passam e que barram: preenchidos na T120._
 
 ## Cerca 2: segredos
 
-_Casos que passam e que barram: preenchidos na T120._
+_Casos que passam e que barram: preenchidos na T121._
 
 ## Cerca 3: dependências
 
-_Casos que passam e que barram: preenchidos na T121._
+_Casos que passam e que barram: preenchidos na T122._
 
 ## Limites
 
-_Fechado na T122._
+_Fechado na T123._
