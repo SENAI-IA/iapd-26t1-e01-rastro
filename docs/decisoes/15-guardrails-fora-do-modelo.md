@@ -39,7 +39,27 @@ Pontos de projeto:
 
 ### Formato do gancho no Kiro
 
-_Preencher na T116: nomes dos campos do JSON recebido, nome da ferramenta, e o que acontece com saída 2 e com outras saídas._
+Observado na T116 (09/12/2026), com dois hooks `PreToolUse` temporários, numa sessão do agente do Kiro no Linux.
+
+**JSON recebido no stdin** (um objeto por chamada de ferramenta):
+
+| Campo | Conteúdo |
+|---|---|
+| `session_id` | identificador da sessão (`sess_<uuid>`) |
+| `hook_event_name` | `PreToolUse` |
+| `cwd` | pasta de trabalho do workspace |
+| `tool_name` | nome da ferramenta: `execute_bash`, `fs_write` |
+| `tool_input` | os argumentos da chamada, com os mesmos nomes do schema da ferramenta |
+
+- **`execute_bash`:** `tool_input` traz `command`, `cwd`, `description`, `run_in_background` e `timeout` (os que o agente não preencheu chegam como `null`). O comando a conferir está em `tool_input.command`.
+- **`fs_write`:** `tool_input` traz `path` e `text`. O caminho a conferir está em `tool_input.path`.
+- O `matcher` é testado contra `tool_name`.
+
+**Saída do gancho:**
+
+- **Código 2:** a ferramenta não roda. O texto escrito no stderr chega ao agente como instrução do hook ("The tool was NOT executed"), então o motivo da recusa aparece para o agente.
+- **Código 0:** a ferramenta roda normalmente (comando sem o marcador executado com saída esperada).
+- Outros códigos não foram exercitados. Pela documentação do Kiro, qualquer código diferente de 0 e 2 é falha silenciosa e não bloqueia.
 
 ## Alternativas consideradas
 

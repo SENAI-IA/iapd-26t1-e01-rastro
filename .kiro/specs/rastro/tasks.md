@@ -1025,3 +1025,10 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: nenhum (documentação).
   - Requisito: entregável do curso; apoia R21 e R25
   - Revisão: a definir
+- [x] **T116 Confirmar o protocolo do gancho de pré-ferramenta no Kiro**
+  - Entrega: dois hooks `PreToolUse` temporários (um grava o JSON recebido no stdin, outro sai com código 2 quando o comando traz um marcador) e o formato real registrado na seção "Formato do gancho no Kiro" da decisão 15: campos do JSON, nome da ferramenta, e o que o Kiro faz com saída 2 e com outras saídas. Os hooks temporários são removidos ao fim.
+  - Aceite: foram observados, numa sessão nova, o JSON de um `execute_bash` e de um `fs_write`; um comando com o marcador foi barrado e o motivo escrito no stderr chegou ao agente; um comando sem o marcador rodou normalmente. A decisão lista os campos observados e nenhum hook temporário fica em `.kiro/hooks/`.
+  - Arquivos: `.kiro/hooks/` (temporários, removidos), `docs/decisoes/15-guardrails-fora-do-modelo.md`
+  - Teste: verificação manual, com as saídas anotadas na decisão.
+  - Requisito: entregável do curso
+  - Revisão: a definir

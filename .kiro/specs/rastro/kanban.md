@@ -19,6 +19,8 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 
 ## Em revisão
 
+- [ ] **T116** Confirmar o protocolo do gancho de pré-ferramenta no Kiro · extensão · revisão a definir · 09/12 · formato registrado na decisão 15
+
 - [ ] **S05** Organizar o guia de desenvolvimento em `docs/` · ajuste de documentação · sem revisor
 
 - [ ] **T03** Validar o HAR real e o bundle do Juice Shop · fase 0 · revisão @ali.santos · commit aa551a5 · 06/11 · HAR do Chrome conferido na T04
