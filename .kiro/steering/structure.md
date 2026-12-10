@@ -61,6 +61,7 @@ rastro/
     escolha_da_ia.py       escolhe e valida a IA (--ia, RASTRO_IA) e localiza a CLI
     montagem_do_prompt.py  lê o prompt de prompts/ e põe a entrada no marcador {{entrada}}
     sanitizacao.py         tira dados sensíveis do que vai para a IA
+    barreira_de_segredos.py  última checagem: se sobrou segredo depois da sanitização, o envio é barrado
     provedores/            kiro.py, claude.py, codex.py; execucao_da_cli.py (roda a CLI, comum aos três),
                            contagem_de_tokens.py (soma os tokens informados, comum a claude e codex),
                            linhas_json.py (lê a saída em linhas JSON, comum a kiro e codex)

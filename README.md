@@ -224,7 +224,7 @@ Como cada um foi usado: [Desenvolvido com IA, no guia de desenvolvimento](docs/g
 
 ## Para quem desenvolve
 
-Instalação com Git, análise sem IA em detalhe, `--saida`, `GITHUB_TOKEN` e `NVD_API_KEY`, verificação, cobertura e arquitetura estão no [guia de desenvolvimento](docs/guia-de-desenvolvimento.md); as decisões, em [`docs/decisoes/`](docs/decisoes/), e o diagrama, em [`docs/arquitetura/arquitetura.html`](docs/arquitetura/arquitetura.html).
+Instalação com Git, análise sem IA em detalhe, `--saida`, `GITHUB_TOKEN` e `NVD_API_KEY`, verificação, cobertura e arquitetura estão no [guia de desenvolvimento](docs/guia-de-desenvolvimento.md); as decisões, em [`docs/decisoes/`](docs/decisoes/), o diagrama, em [`docs/arquitetura/arquitetura.html`](docs/arquitetura/arquitetura.html); e os riscos do projeto e do produto, com as mitigações, no [mapa de riscos](mapa-de-riscos.md).
 
 ## Créditos
 

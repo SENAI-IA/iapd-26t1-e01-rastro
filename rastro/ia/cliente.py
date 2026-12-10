@@ -1,8 +1,11 @@
 import time
 from dataclasses import dataclass
 
+from rastro.ia.barreira_de_segredos import segredos_que_restaram
 from rastro.ia.provedor import FalhaDoProvedor, ProvedorDeIA
 from rastro.ia.sanitizacao import sanitizar
+
+ENTRADA_BARRADA = "[não enviada]"
 
 
 @dataclass(frozen=True)
@@ -24,6 +27,10 @@ class ClienteDeIA:
 
     def perguntar(self, etapa: str, prompt: str) -> str | None:
         entrada = sanitizar(prompt)
+        segredos = segredos_que_restaram(entrada)
+        if segredos:
+            self.registrar_envio_barrado(etapa, segredos)
+            return None
         inicio = time.perf_counter()
         try:
             resposta = self.provedor.executar(entrada)
@@ -49,6 +56,17 @@ class ClienteDeIA:
             sucesso=True,
         )
         return resposta.texto
+
+    def registrar_envio_barrado(self, etapa: str, segredos: list[str]) -> None:
+        self.registrar(
+            etapa=etapa,
+            entrada=ENTRADA_BARRADA,
+            resposta="envio barrado: sobrou " + ", ".join(segredos) + " depois da sanitização",
+            duracao_em_segundos=0.0,
+            tokens=None,
+            creditos=None,
+            sucesso=False,
+        )
 
     def registrar(
         self,
