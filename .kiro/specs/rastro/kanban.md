@@ -32,6 +32,7 @@ Quadro de controle das tasks. **O que** cada task faz está no `tasks.md`; **em 
 - [ ] **T47** Gravar a apresentação e o demo · fase 4 · 04–08/12 · revisão @halan.bacca · commit 770de52 · 07/12 · vídeo público conferido sem login
 - [ ] **T113** Publicar o link do vídeo da apresentação no README e no Pages · ajustes do relatório · sem revisor · commit 770de52 · 01/12
 - [ ] **T114** Publicar no Pages o jogo Siga o Rastro, um quiz para aprender o projeto · ajustes do relatório · sem revisor · 09/12
+- [ ] **T115** Mapear o risco dos agentes e registrar a decisão das cercas · extensão · revisão a definir · 09/12
 
 ## A fazer
 
@@ -63,6 +64,10 @@ _(vazio)_
 _(vazio)_
 
 ### Extensão: validações de segurança ativas (até 30/11)
+
+_(vazio)_
+
+### Extensão: guardrails fora do modelo (aula 23, até 10/12)
 
 _(vazio)_
 

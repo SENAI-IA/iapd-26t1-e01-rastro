@@ -1015,3 +1015,13 @@ Polimento sem mudar comportamento, para que quem não domina Python, TypeScript 
   - Teste: a página, verificação manual.
   - Requisito: entregável do curso
   - Revisão: sem revisor
+
+## Extensão: guardrails fora do modelo (aula 23, até 10/12)
+
+- [x] **T115 Mapear o risco dos agentes e registrar a decisão das cercas**
+  - Entrega: `docs/decisoes/15-guardrails-fora-do-modelo.md` (contexto, decisão em três cercas, limites e alternativas) e o início de `docs/ficha-de-cercas.md`, que resume o enquadramento na Regra de Dois já feito em `docs/mapa-de-riscos.md` e deixa as seções de cada cerca para as T119 a T121.
+  - Aceite: cada agente (IA do `analisar`, `pentest`, agente de desenvolvimento) tem A, B e C marcados e a decisão diz o que foi cortado; o texto afirma só o que o código faz (conferido em `ia/sanitizacao.py`, `ia/provedores/` e `pentest/privacidade.py`) e registra que regex se contorna e que rede fechada e container ficam fora do escopo.
+  - Arquivos: `docs/decisoes/15-guardrails-fora-do-modelo.md`, `docs/ficha-de-cercas.md`
+  - Teste: nenhum (documentação).
+  - Requisito: entregável do curso; apoia R21 e R25
+  - Revisão: a definir
